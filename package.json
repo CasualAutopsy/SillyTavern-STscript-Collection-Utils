@@ -1,0 +1,20 @@
+{
+  "name": "sillytavern-stscript-collection-utils",
+  "version": "0.1.0",
+  "description": "",
+  "homepage": "https://github.com/CasualAutopsy/SillyTavern-STscript-Collection-Utils#readme",
+  "bugs": {
+    "url": "https://github.com/CasualAutopsy/SillyTavern-STscript-Collection-Utils/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CasualAutopsy/SillyTavern-STscript-Collection-Utils.git"
+  },
+  "author": {
+    "name": "EquinoxPsychosis",
+    "url": "https://github.com/CasualAutopsy"
+  },
+  "license":"AGPL-3.0-only",
+  "private": true,
+  "type": "module"
+}

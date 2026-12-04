@@ -1,0 +1,11 @@
+{
+    "display_name": "STscript Collection Utils",
+    "loading_order": 100,
+    "dependencies": [
+        "third-party/STLibs-Parse-and-Assert"
+    ],
+    "js": "src/main.js",
+    "author": "EquinoxPsychosis",
+    "version": "0.1.0",
+    "homePage": "https://github.com/CasualAutopsy/SillyTavern-STscript-Collection-Utils#readme"
+}
