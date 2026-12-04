@@ -4,7 +4,7 @@
     "dependencies": [
         "third-party/STLibs-Parse-and-Assert"
     ],
-    "js": "src/main.js",
+    "js": "dist/main.bundled.js",
     "author": "EquinoxPsychosis",
     "version": "0.1.0",
     "homePage": "https://github.com/CasualAutopsy/SillyTavern-STscript-Collection-Utils#readme"
