@@ -1,137 +1,9 @@
-/*
- * ATTENTION: The "eval" devtool has been used (maybe by default in mode: "development").
- * This devtool is neither made for production nor for readable output files.
- * It uses "eval()" calls to create a separate source file in the browser devtools.
- * If you are trying to read the output file, select a different devtool (https://webpack.js.org/configuration/devtool/)
- * or disable the default devtool with "devtool: false".
- * If you are looking for production-ready output files, see mode: "production" (https://webpack.js.org/configuration/mode/).
- */
 /******/ (() => { // webpackBootstrap
 /******/ 	"use strict";
-/******/ 	var __webpack_modules__ = ({
-
-/***/ "./src/core/cmds/index.js"
-/*!********************************!*\
-  !*** ./src/core/cmds/index.js ***!
-  \********************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\n/* harmony import */ var _lists_index_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./lists/index.js */ \"./src/core/cmds/lists/index.js\");\n\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {\n  (0,_lists_index_js__WEBPACK_IMPORTED_MODULE_0__[\"default\"])();\n});\n__webpack_require__.dn(__WEBPACK_DEFAULT_EXPORT__);\n\n\n//# sourceURL=webpack://sillytavern-stscript-collection-utils/./src/core/cmds/index.js?\n}");
-
-/***/ },
-
-/***/ "./src/core/cmds/lists/index.js"
-/*!**************************************!*\
-  !*** ./src/core/cmds/lists/index.js ***!
-  \**************************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\n/* harmony import */ var _iter_cmds_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./iter-cmds.js */ \"./src/core/cmds/lists/iter-cmds.js\");\n\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {\n  (0,_iter_cmds_js__WEBPACK_IMPORTED_MODULE_0__[\"default\"])();\n});\n__webpack_require__.dn(__WEBPACK_DEFAULT_EXPORT__);\n\n\n//# sourceURL=webpack://sillytavern-stscript-collection-utils/./src/core/cmds/lists/index.js?\n}");
-
-/***/ },
-
-/***/ "./src/core/cmds/lists/iter-cmds.js"
-/*!******************************************!*\
-  !*** ./src/core/cmds/lists/iter-cmds.js ***!
-  \******************************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\n/* harmony import */ var _iter_handlers_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./iter-handlers.js */ \"./src/core/cmds/lists/iter-handlers.js\");\n\nconst {\n  SlashCommand,\n  SlashCommandParser,\n  SlashCommandNamedArgument,\n  SlashCommandArgument,\n  ARGUMENT_TYPE\n} = SillyTavern.getContext();\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {\n  SlashCommandParser.addCommandObject(SlashCommand.fromProps({\n    name: \"list-entries\",\n    callback: _iter_handlers_js__WEBPACK_IMPORTED_MODULE_0__.entriesHandler,\n    unnamedArgumentList: [\n      SlashCommandArgument.fromProps({\n        description: \"The list to get entries from\",\n        typeList: [\n          ARGUMENT_TYPE.LIST,\n          \"variable shorthand\"\n        ],\n        isRequired: true\n      })\n    ],\n    splitUnnamedArgument: false,\n    helpString: \"\",\n    returns: \"A tuple of a list's indices and values\"\n  }));\n  SlashCommandParser.addCommandObject(SlashCommand.fromProps({\n    name: \"list-keys\",\n    callback: _iter_handlers_js__WEBPACK_IMPORTED_MODULE_0__.keysHandler,\n    unnamedArgumentList: [\n      SlashCommandArgument.fromProps({\n        description: \"The list to get keys from\",\n        typeList: [\n          ARGUMENT_TYPE.LIST,\n          \"variable shorthand\"\n        ],\n        isRequired: true\n      })\n    ],\n    splitUnnamedArgument: false,\n    helpString: \"\",\n    returns: \"A list of a list's indices\"\n  }));\n  SlashCommandParser.addCommandObject(SlashCommand.fromProps({\n    name: \"list-values\",\n    callback: _iter_handlers_js__WEBPACK_IMPORTED_MODULE_0__.valuesHandler,\n    unnamedArgumentList: [\n      SlashCommandArgument.fromProps({\n        description: \"The list to get values from\",\n        typeList: [\n          ARGUMENT_TYPE.LIST,\n          \"variable shorthand\"\n        ],\n        isRequired: true\n      })\n    ],\n    splitUnnamedArgument: false,\n    helpString: \"\",\n    returns: \"A list of a list's values\"\n  }));\n});\n__webpack_require__.dn(__WEBPACK_DEFAULT_EXPORT__);\n\n\n//# sourceURL=webpack://sillytavern-stscript-collection-utils/./src/core/cmds/lists/iter-cmds.js?\n}");
-
-/***/ },
-
-/***/ "./src/core/cmds/lists/iter-handlers.js"
-/*!**********************************************!*\
-  !*** ./src/core/cmds/lists/iter-handlers.js ***!
-  \**********************************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   entriesHandler: () => (/* binding */ entriesHandler),\n/* harmony export */   keysHandler: () => (/* binding */ keysHandler),\n/* harmony export */   valuesHandler: () => (/* binding */ valuesHandler)\n/* harmony export */ });\n/* harmony import */ var _utils_logging_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../utils/logging.js */ \"./src/utils/logging.js\");\n\nconst { STParse } = STPALib;\nasync function entriesHandler(_, val) {\n  STPALib.STAssert.isString(\n    val,\n    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__.extTagger)(\"The value can not be a closure.\")\n  );\n  const parsed_list = STParse.varParse(val, _._scope);\n  STPALib.STAssert.isArray(\n    parsed_list,\n    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__.extTagger)(\"The value must be an array.\")\n  );\n  return JSON.stringify(parsed_list.entries());\n}\nasync function keysHandler(_, val) {\n  STPALib.STAssert.isString(\n    val,\n    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__.extTagger)(\"The value can not be a closure.\")\n  );\n  const parsed_list = STParse.varParse(val, _._scope);\n  STPALib.STAssert.isArray(\n    parsed_list,\n    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__.extTagger)(\"The value must be an array.\")\n  );\n  return JSON.stringify(parsed_list.keys());\n}\nasync function valuesHandler(_, val) {\n  STPALib.STAssert.isString(\n    val,\n    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__.extTagger)(\"The value can not be a closure.\")\n  );\n  const parsed_list = STParse.varParse(val, _._scope);\n  STPALib.STAssert.isArray(\n    parsed_list,\n    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__.extTagger)(\"The value must be an array.\")\n  );\n  return JSON.stringify(parsed_list.values());\n}\n\n\n//# sourceURL=webpack://sillytavern-stscript-collection-utils/./src/core/cmds/lists/iter-handlers.js?\n}");
-
-/***/ },
-
-/***/ "./src/core/index.js"
-/*!***************************!*\
-  !*** ./src/core/index.js ***!
-  \***************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\n/* harmony import */ var _cmds_index_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./cmds/index.js */ \"./src/core/cmds/index.js\");\n\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {\n  (0,_cmds_index_js__WEBPACK_IMPORTED_MODULE_0__[\"default\"])();\n});\n__webpack_require__.dn(__WEBPACK_DEFAULT_EXPORT__);\n\n\n//# sourceURL=webpack://sillytavern-stscript-collection-utils/./src/core/index.js?\n}");
-
-/***/ },
-
-/***/ "./src/main.js"
-/*!*********************!*\
-  !*** ./src/main.js ***!
-  \*********************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   \"default\": () => (__WEBPACK_DEFAULT_EXPORT__)\n/* harmony export */ });\n/* harmony import */ var _core_index_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./core/index.js */ \"./src/core/index.js\");\n\n/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {\n  (0,_core_index_js__WEBPACK_IMPORTED_MODULE_0__[\"default\"])();\n});\n__webpack_require__.dn(__WEBPACK_DEFAULT_EXPORT__);\n\n\n//# sourceURL=webpack://sillytavern-stscript-collection-utils/./src/main.js?\n}");
-
-/***/ },
-
-/***/ "./src/utils/logging.js"
-/*!******************************!*\
-  !*** ./src/utils/logging.js ***!
-  \******************************/
-(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
-
-eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpack_require__.d(__webpack_exports__, {\n/* harmony export */   extLogger: () => (/* binding */ extLogger),\n/* harmony export */   extNotify: () => (/* binding */ extNotify),\n/* harmony export */   extTagger: () => (/* binding */ extTagger)\n/* harmony export */ });\nconst extLogger = {\n  /**\n   * Log a debug message.\n   */\n  debug: console.debug.bind(console, \"[Coll-Utils] \"),\n  /**\n   * Log an info message.\n   */\n  info: console.info.bind(console, \"[Coll-Utils] \"),\n  /**\n   * Log a message.\n   */\n  log: console.log.bind(console, \"[Coll-Utils] \"),\n  /**\n   * Log a warning message.\n   */\n  warn: console.warn.bind(console, \"[Coll-Utils] \"),\n  /**\n   * Log an error message.\n   */\n  error: console.error.bind(console, \"[Coll-Utils] \")\n};\nconst extNotify = {\n  /**\n   * Display an info message.\n   */\n  // @ts-expect-error - Core SillyTavern typing issue.\n  info: toastr.info.bind(toastr, \"[Coll-Utils] \"),\n  /**\n   * Display a success message.\n   */\n  // @ts-expect-error - Core SillyTavern typing issue.\n  success: toastr.success.bind(toastr, \"[Coll-Utils] \"),\n  /**\n   * Display a warning message.\n   */\n  // @ts-expect-error - Core SillyTavern typing issue.\n  warning: toastr.warning.bind(toastr, \"[Coll-Utils] \"),\n  /**\n   * Display an error message.\n   */\n  // @ts-expect-error - Core SillyTavern typing issue.\n  error: toastr.error.bind(toastr, \"[Coll-Utils] \")\n};\nfunction extTagger(string) {\n  return `[Coll-Utils] ${string}`;\n}\n\n\n//# sourceURL=webpack://sillytavern-stscript-collection-utils/./src/utils/logging.js?\n}");
-
-/***/ }
-
-/******/ 	});
-/************************************************************************/
-/******/ 	// The module cache
-/******/ 	const __webpack_module_cache__ = {};
-/******/ 	
-/******/ 	// The require function
-/******/ 	function __webpack_require__(moduleId) {
-/******/ 		// Check if module is in cache
-/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
-/******/ 		if (cachedModule !== undefined) {
-/******/ 			return cachedModule.exports;
-/******/ 		}
-/******/ 		// Create a new module (and put it into the cache)
-/******/ 		const module = __webpack_module_cache__[moduleId] = {
-/******/ 			// no module.id needed
-/******/ 			// no module.loaded needed
-/******/ 			exports: {}
-/******/ 		};
-/******/ 	
-/******/ 		// Execute the module function
-/******/ 		if (!(moduleId in __webpack_modules__)) {
-/******/ 			delete __webpack_module_cache__[moduleId];
-/******/ 			const e = new Error("Cannot find module '" + moduleId + "'");
-/******/ 			e.code = 'MODULE_NOT_FOUND';
-/******/ 			throw e;
-/******/ 		}
-/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
-/******/ 	
-/******/ 		// Return the exports of the module
-/******/ 		return module.exports;
-/******/ 	}
+/******/ 	// The require scope
+/******/ 	const __webpack_require__ = {};
 /******/ 	
 /************************************************************************/
-/******/ 	/* webpack/runtime/define property getters */
-/******/ 	// define getter/value functions for harmony exports
-/******/ 	__webpack_require__.d = (exports, definition) => {
-/******/ 		for(var key in definition) {
-/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 			}
-/******/ 		}
-/******/ 	};
-/******/ 	
-/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop));
-/******/ 	
-/******/ 	/* webpack/runtime/make namespace object */
-/******/ 	// define __esModule on exports
-/******/ 	__webpack_require__.r = (exports) => {
-/******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
-/******/ 	};
-/******/ 	
 /******/ 	/* webpack/runtime/set anonymous default export name */
 /******/ 	// set .name for anonymous default exports per ES spec
 /******/ 	// skipped when the property is non-configurable (pre-ES2015 engines),
@@ -142,11 +14,475 @@ eval("{__webpack_require__.r(__webpack_exports__);\n/* harmony export */ __webpa
 /******/ 	};
 /******/ 	
 /************************************************************************/
-/******/ 	
-/******/ 	// startup
-/******/ 	// Load entry module and return exports
-/******/ 	// This entry module can't be inlined because the eval devtool is used.
-/******/ 	let __webpack_exports__ = __webpack_require__("./src/main.js");
-/******/ 	
+
+;// ./src/utils/logging.js
+const extLogger = {
+  /**
+   * Log a debug message.
+   */
+  debug: console.debug.bind(console, "[Coll-Utils] "),
+  /**
+   * Log an info message.
+   */
+  info: console.info.bind(console, "[Coll-Utils] "),
+  /**
+   * Log a message.
+   */
+  log: console.log.bind(console, "[Coll-Utils] "),
+  /**
+   * Log a warning message.
+   */
+  warn: console.warn.bind(console, "[Coll-Utils] "),
+  /**
+   * Log an error message.
+   */
+  error: console.error.bind(console, "[Coll-Utils] ")
+};
+const extNotify = {
+  /**
+   * Display an info message.
+   */
+  // @ts-expect-error - Core SillyTavern typing issue.
+  info: toastr.info.bind(toastr, "[Coll-Utils] "),
+  /**
+   * Display a success message.
+   */
+  // @ts-expect-error - Core SillyTavern typing issue.
+  success: toastr.success.bind(toastr, "[Coll-Utils] "),
+  /**
+   * Display a warning message.
+   */
+  // @ts-expect-error - Core SillyTavern typing issue.
+  warning: toastr.warning.bind(toastr, "[Coll-Utils] "),
+  /**
+   * Display an error message.
+   */
+  // @ts-expect-error - Core SillyTavern typing issue.
+  error: toastr.error.bind(toastr, "[Coll-Utils] ")
+};
+function extTagger(string) {
+  return `[Coll-Utils] ${string}`;
+}
+
+;// ./src/core/cmds/lists/iter-handlers.js
+
+const { STParse } = STPALib;
+async function entriesHandler(scope, val) {
+  STPALib.STAssert.isString(
+    val,
+    extTagger("The value can not be a closure.")
+  );
+  const parsed_list = STParse.varParse(val, scope._scope);
+  STPALib.STAssert.isArray(
+    parsed_list,
+    extTagger("The value must be an array.")
+  );
+  return JSON.stringify(parsed_list.entries());
+}
+async function keysHandler(scope, val) {
+  STPALib.STAssert.isString(
+    val,
+    extTagger("The value can not be a closure.")
+  );
+  const parsed_list = STParse.varParse(val, scope._scope);
+  STPALib.STAssert.isArray(
+    parsed_list,
+    extTagger("The value must be an array.")
+  );
+  return JSON.stringify(parsed_list.keys());
+}
+async function valuesHandler(scope, val) {
+  STPALib.STAssert.isString(
+    val,
+    extTagger("The value can not be a closure.")
+  );
+  const parsed_list = STParse.varParse(val, scope._scope);
+  STPALib.STAssert.isArray(
+    parsed_list,
+    extTagger("The value must be an array.")
+  );
+  return JSON.stringify(parsed_list.values());
+}
+
+;// ./src/core/cmds/lists/iter-cmds.js
+
+const {
+  SlashCommand,
+  SlashCommandParser,
+  SlashCommandNamedArgument,
+  SlashCommandArgument,
+  ARGUMENT_TYPE
+} = SillyTavern.getContext();
+/* harmony default export */ const iter_cmds = (async () => {
+  SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+    name: "list-entries",
+    callback: entriesHandler,
+    unnamedArgumentList: [
+      SlashCommandArgument.fromProps({
+        description: "The list to get entries from",
+        typeList: [
+          ARGUMENT_TYPE.LIST,
+          "variable shorthand"
+        ],
+        isRequired: true
+      })
+    ],
+    splitUnnamedArgument: false,
+    helpString: "",
+    returns: "A tuple of a list's indices and values"
+  }));
+  SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+    name: "list-keys",
+    callback: keysHandler,
+    unnamedArgumentList: [
+      SlashCommandArgument.fromProps({
+        description: "The list to get keys from",
+        typeList: [
+          ARGUMENT_TYPE.LIST,
+          "variable shorthand"
+        ],
+        isRequired: true
+      })
+    ],
+    splitUnnamedArgument: false,
+    helpString: "",
+    returns: "A list of a list's indices"
+  }));
+  SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+    name: "list-values",
+    callback: valuesHandler,
+    unnamedArgumentList: [
+      SlashCommandArgument.fromProps({
+        description: "The list to get values from",
+        typeList: [
+          ARGUMENT_TYPE.LIST,
+          "variable shorthand"
+        ],
+        isRequired: true
+      })
+    ],
+    splitUnnamedArgument: false,
+    helpString: "",
+    returns: "A list of a list's values"
+  }));
+});
+__webpack_require__.dn(iter_cmds);
+
+;// ./src/core/cmds/lists/mut-handlers.js
+
+const { STParse: mut_handlers_STParse } = STPALib;
+async function pushHandler(args, vals) {
+  if (Array.isArray(vals)) {
+    STPALib.STAssert.isStringArray(
+      vals,
+      extTagger("None of the unnamed args can be closures.")
+    );
+  } else {
+    throw new TypeError(
+      extTagger("Expected at least 2 unnamed arguments.")
+    );
+  }
+  let get_length;
+  if (typeof args.getLength !== "undefined") {
+    STPALib.STAssert.isString(
+      args.getLength,
+      extTagger("The 'getLength' argument can not be a closure.")
+    );
+    get_length = mut_handlers_STParse.toBoolean(args.getLength);
+  } else {
+    get_length = false;
+  }
+  const { get, set } = mut_handlers_STParse.mutParse(
+    /** @type {string} */
+    vals.shift(),
+    args._scope
+  );
+  const list = get();
+  STPALib.STAssert.isArray(list, extTagger("The first unnamed argument must be an array."));
+  const sources = vals.map((item) => {
+    return mut_handlers_STParse.varParse(item, args._scope);
+  });
+  const new_length = list.push(...sources);
+  set(list);
+  return get_length === true ? String(new_length) : JSON.stringify(list);
+}
+async function popHandler(args, val) {
+  STPALib.STAssert.isString(
+    val,
+    extTagger("The value can not be a closure.")
+  );
+  let pop_n;
+  if (typeof args.n !== "undefined") {
+    STPALib.STAssert.isString(
+      args.n,
+      extTagger("The 'n' argument can not be a closure.")
+    );
+    pop_n = mut_handlers_STParse.toNumber(args.n);
+  } else {
+    pop_n = 1;
+  }
+  const { get, set } = mut_handlers_STParse.mutParse(val, args._scope);
+  const list = get();
+  STPALib.STAssert.isArray(list, extTagger("The unnamed argument must be an array."));
+  if (pop_n > 1) {
+    if (pop_n > list.length) {
+      pop_n = list.length;
+    }
+    const popped = [];
+    for (let i = 0; i < pop_n; i++) {
+      popped.unshift(list.pop());
+    }
+    set(list);
+    return JSON.stringify(popped);
+  } else {
+    const popped = list.pop();
+    set(list);
+    return typeof popped === "string" ? popped : String(popped);
+  }
+}
+async function unshiftHandler(args, vals) {
+  if (Array.isArray(vals)) {
+    STPALib.STAssert.isStringArray(
+      vals,
+      extTagger("None of the unnamed args can be closures.")
+    );
+  } else {
+    throw new TypeError(
+      extTagger("Expected at least 2 unnamed arguments.")
+    );
+  }
+  let get_length;
+  if (typeof args.getLength !== "undefined") {
+    STPALib.STAssert.isString(
+      args.getLength,
+      extTagger("The 'getLength' argument can not be a closure.")
+    );
+    get_length = mut_handlers_STParse.toBoolean(args.getLength);
+  } else {
+    get_length = false;
+  }
+  const { get, set } = mut_handlers_STParse.mutParse(
+    /** @type {string} */
+    vals.shift(),
+    args._scope
+  );
+  const list = get();
+  STPALib.STAssert.isArray(
+    list,
+    extTagger("The first unnamed argument must be an array.")
+  );
+  const sources = vals.map((item) => {
+    return mut_handlers_STParse.varParse(item, args._scope);
+  });
+  const new_length = list.unshift(...sources);
+  set(list);
+  return get_length === true ? String(new_length) : JSON.stringify(list);
+}
+async function shiftHandler(args, val) {
+  STPALib.STAssert.isString(
+    val,
+    extTagger("The value can not be a closure.")
+  );
+  let pop_n;
+  if (typeof args.n !== "undefined") {
+    STPALib.STAssert.isString(
+      args.n,
+      extTagger("The 'n' argument can not be a closure.")
+    );
+    pop_n = mut_handlers_STParse.toNumber(args.n);
+  } else {
+    pop_n = 1;
+  }
+  const { get, set } = mut_handlers_STParse.mutParse(val, args._scope);
+  const list = get();
+  STPALib.STAssert.isArray(
+    list,
+    extTagger("The unnamed argument must be an array.")
+  );
+  if (pop_n > 1) {
+    if (pop_n > list.length) {
+      pop_n = list.length;
+    }
+    const popped = [];
+    for (let i = 0; i < pop_n; i++) {
+      popped.unshift(list.shift());
+    }
+    set(list);
+    return JSON.stringify(popped);
+  } else {
+    const popped = list.shift();
+    set(list);
+    return typeof popped === "string" ? popped : String(popped);
+  }
+}
+
+;// ./src/core/cmds/lists/mut-cmds.js
+
+const {
+  SlashCommand: mut_cmds_SlashCommand,
+  SlashCommandParser: mut_cmds_SlashCommandParser,
+  SlashCommandArgument: mut_cmds_SlashCommandArgument,
+  SlashCommandNamedArgument: mut_cmds_SlashCommandNamedArgument,
+  ARGUMENT_TYPE: mut_cmds_ARGUMENT_TYPE
+} = SillyTavern.getContext();
+/* harmony default export */ const mut_cmds = (async () => {
+  mut_cmds_SlashCommandParser.addCommandObject(mut_cmds_SlashCommand.fromProps({
+    name: "list-push",
+    callback: pushHandler,
+    namedArgumentList: [
+      mut_cmds_SlashCommandNamedArgument.fromProps({
+        name: "getLength",
+        description: "If set to true, the new length of the list is returned instead of the list.",
+        typeList: [
+          mut_cmds_ARGUMENT_TYPE.BOOLEAN
+        ]
+      })
+    ],
+    unnamedArgumentList: [
+      mut_cmds_SlashCommandArgument.fromProps({
+        description: "The list to push to.",
+        typeList: [
+          mut_cmds_ARGUMENT_TYPE.LIST,
+          "variable shorthand"
+        ],
+        isRequired: true
+      }),
+      mut_cmds_SlashCommandArgument.fromProps({
+        description: "The values to push.",
+        typeList: [
+          mut_cmds_ARGUMENT_TYPE.STRING,
+          mut_cmds_ARGUMENT_TYPE.NUMBER,
+          mut_cmds_ARGUMENT_TYPE.BOOLEAN,
+          mut_cmds_ARGUMENT_TYPE.LIST,
+          mut_cmds_ARGUMENT_TYPE.DICTIONARY,
+          "variable shorthand"
+        ],
+        isRequired: true,
+        acceptsMultiple: true
+      })
+    ],
+    splitUnnamedArgument: true,
+    helpString: "",
+    returns: "The list's new length or the new list"
+  }));
+  mut_cmds_SlashCommandParser.addCommandObject(mut_cmds_SlashCommand.fromProps({
+    name: "list-pop",
+    callback: popHandler,
+    namedArgumentList: [
+      mut_cmds_SlashCommandNamedArgument.fromProps({
+        name: "n",
+        description: "The number of values to pop.",
+        typeList: [
+          mut_cmds_ARGUMENT_TYPE.NUMBER
+        ]
+      })
+    ],
+    unnamedArgumentList: [
+      mut_cmds_SlashCommandArgument.fromProps({
+        description: "The list to pop from.",
+        typeList: [
+          mut_cmds_ARGUMENT_TYPE.LIST,
+          "variable shorthand"
+        ],
+        isRequired: true
+      })
+    ],
+    helpString: "",
+    returns: "The popped value(s)"
+  }));
+  mut_cmds_SlashCommandParser.addCommandObject(mut_cmds_SlashCommand.fromProps({
+    name: "list-unshift",
+    callback: unshiftHandler,
+    namedArgumentList: [
+      mut_cmds_SlashCommandNamedArgument.fromProps({
+        name: "getLength",
+        description: "If set to true, the new length of the list is returned instead of the list.",
+        typeList: [
+          mut_cmds_ARGUMENT_TYPE.BOOLEAN
+        ]
+      })
+    ],
+    unnamedArgumentList: [
+      mut_cmds_SlashCommandArgument.fromProps({
+        description: "The list to un-shift from.",
+        typeList: [
+          mut_cmds_ARGUMENT_TYPE.LIST,
+          "variable shorthand"
+        ],
+        isRequired: true
+      }),
+      mut_cmds_SlashCommandArgument.fromProps({
+        description: "The values to un-shift.",
+        typeList: [
+          mut_cmds_ARGUMENT_TYPE.STRING,
+          mut_cmds_ARGUMENT_TYPE.NUMBER,
+          mut_cmds_ARGUMENT_TYPE.BOOLEAN,
+          mut_cmds_ARGUMENT_TYPE.LIST,
+          mut_cmds_ARGUMENT_TYPE.DICTIONARY,
+          "variable shorthand"
+        ],
+        isRequired: true,
+        acceptsMultiple: true
+      })
+    ],
+    splitUnnamedArgument: true,
+    helpString: "",
+    returns: "The list's new length or the new list"
+  }));
+  mut_cmds_SlashCommandParser.addCommandObject(mut_cmds_SlashCommand.fromProps({
+    name: "list-shift",
+    callback: shiftHandler,
+    namedArgumentList: [
+      mut_cmds_SlashCommandNamedArgument.fromProps({
+        name: "n",
+        description: "The number of values to shift.",
+        typeList: [
+          mut_cmds_ARGUMENT_TYPE.NUMBER
+        ]
+      })
+    ],
+    unnamedArgumentList: [
+      mut_cmds_SlashCommandArgument.fromProps({
+        description: "The list to shift from.",
+        typeList: [
+          mut_cmds_ARGUMENT_TYPE.LIST,
+          "variable shorthand"
+        ],
+        isRequired: true
+      })
+    ],
+    helpString: "",
+    returns: "The shifted value(s)"
+  }));
+});
+__webpack_require__.dn(mut_cmds);
+
+;// ./src/core/cmds/lists/index.js
+
+
+/* harmony default export */ const lists = (async () => {
+  iter_cmds();
+  mut_cmds();
+});
+__webpack_require__.dn(lists);
+
+;// ./src/core/cmds/index.js
+
+/* harmony default export */ const cmds = (async () => {
+  lists();
+});
+__webpack_require__.dn(cmds);
+
+;// ./src/core/index.js
+
+/* harmony default export */ const core = (async () => {
+  cmds();
+});
+__webpack_require__.dn(core);
+
+;// ./src/main.js
+
+core();
+
 /******/ })()
 ;
