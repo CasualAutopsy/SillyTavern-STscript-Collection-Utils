@@ -9,22 +9,29 @@ const { STParse } = STPALib;
 
 
 /**
- * CMD list entries handler.
- * Converts a list into a tuple of it's indices and values.
+ * STscript CMD `/list-entries` — Enumerates a list as JSON `[index, value]` pairs.
  *
- * @param {NamedArguments} _ - Named arguments and STscript scope.
- * @param {UnnamedArguments} val - Unnamed arguments.
+ * The unnamed argument `val` is resolved from either
+ * a variable shorthand or a literal string
+ * before being enumerated into a list of index and value pairs before being stringified.
+ *
+ * @param {NamedArguments} scope - Named arguments and STscript scope.
+ * Only the scope is used for parsing scope variable shorthands.
+ * @param {UnnamedArguments} val - The list to enumerate. Must be a literal string.
  *
  * @returns {Promise<string>} The stringified list entries.
+ *
+ * @throws {TypeError} if `val` is a `SlashCommandClosure`.
+ * @throws {TypeError} if `val` does not resolve to an array.
  */
-export async function entriesHandler(_, val) {
+export async function entriesHandler(scope, val) {
 
     STPALib.STAssert.isString(
         val,
         extTagger('The value can not be a closure.'),
     );
 
-    const parsed_list = STParse.varParse(val, _._scope);
+    const parsed_list = STParse.varParse(val, scope._scope);
     STPALib.STAssert.isArray(
         parsed_list,
         extTagger('The value must be an array.'),
@@ -33,23 +40,31 @@ export async function entriesHandler(_, val) {
     return JSON.stringify(parsed_list.entries( ));
 }
 
+
 /**
- * CMD list keys handler.
- * Converts a list into a list of it's indices.
+ * STscript CMD `/list-keys` — Enumerates a list as JSON index list.
  *
- * @param {NamedArguments} _ - Named arguments and STscript scope.
- * @param {UnnamedArguments} val - Unnamed arguments.
+ * The unnamed argument `val` is resolved from either
+ * a variable shorthand or a literal string
+ * before being enumerated into a list of indices before being stringified.
+ *
+ * @param {NamedArguments} scope - Named arguments and STscript scope.
+ * Only the scope is used for parsing scope variable shorthands.
+ * @param {UnnamedArguments} val - The list to enumerate. Must be a literal string.
  *
  * @returns {Promise<string>} The stringified list indices.
+ *
+ * @throws {TypeError} if `val` is a `SlashCommandClosure`.
+ * @throws {TypeError} if `val` does not resolve to an array.
  */
-export async function keysHandler(_, val) {
+export async function keysHandler(scope, val) {
 
     STPALib.STAssert.isString(
         val,
         extTagger('The value can not be a closure.'),
     );
 
-    const parsed_list = STParse.varParse(val, _._scope);
+    const parsed_list = STParse.varParse(val, scope._scope);
     STPALib.STAssert.isArray(
         parsed_list,
         extTagger('The value must be an array.'),
@@ -58,23 +73,31 @@ export async function keysHandler(_, val) {
     return JSON.stringify(parsed_list.keys( ));
 }
 
+
 /**
- * CMD list values handler.
- * Converts a list into a list of it's values.
+ * STscript CMD `/list-values` — Enumerates a list as JSON value list.
  *
- * @param {NamedArguments} _ - Named arguments and STscript scope.
- * @param {UnnamedArguments} val - Unnamed arguments.
+ * The unnamed argument `val` is resolved from either
+ * a variable shorthand or a literal string
+ * before being enumerated into a list of values before being stringified.
+ *
+ * @param {NamedArguments} scope - Named arguments and STscript scope.
+ * Only the scope is used for parsing scope variable shorthands.
+ * @param {UnnamedArguments} val - The list to enumerate. Must be a literal string.
  *
  * @returns {Promise<string>} The stringified list values.
+ *
+ * @throws {TypeError} if `val` is a `SlashCommandClosure`.
+ * @throws {TypeError} if `val` does not resolve to an array.
  */
-export async function valuesHandler(_, val) {
+export async function valuesHandler(scope, val) {
 
     STPALib.STAssert.isString(
         val,
         extTagger('The value can not be a closure.'),
     );
 
-    const parsed_list = STParse.varParse(val, _._scope);
+    const parsed_list = STParse.varParse(val, scope._scope);
     STPALib.STAssert.isArray(
         parsed_list,
         extTagger('The value must be an array.'),
