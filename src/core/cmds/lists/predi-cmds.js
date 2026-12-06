@@ -1,0 +1,64 @@
+import {
+    includesHandler,
+    isArrayHandler,
+} from './predi-handlers.js';
+
+const {
+    SlashCommand,
+    SlashCommandParser,
+    SlashCommandArgument,
+    SlashCommandNamedArgument,
+    ARGUMENT_TYPE,
+} = SillyTavern.getContext( );
+
+export default async ( ) => {
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-includes',
+        callback: includesHandler,
+        namedArgumentList: [
+            SlashCommandNamedArgument.fromProps({
+                name: 'includes',
+                description: 'The item to search for in the list.',
+                typeList: [
+                    ARGUMENT_TYPE.STRING,
+                    ARGUMENT_TYPE.NUMBER,
+                    ARGUMENT_TYPE.BOOLEAN,
+                ],
+                isRequired: true,
+            }),
+        ],
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The list to search in.',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+        ],
+        splitUnnamedArgument: false,
+        helpString: '',
+        returns: 'Whether the item is in the list.',
+    }));
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-isList',
+        callback: isArrayHandler,
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The value to check.',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+        ],
+        splitUnnamedArgument: false,
+        helpString: '',
+        returns: 'Whether the value is a list.',
+    }));
+
+};
