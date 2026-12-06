@@ -3,6 +3,10 @@ import {
     popHandler,
     unshiftHandler,
     shiftHandler,
+    spliceHandler,
+    copyWithinHandler,
+    fillHandler,
+    reverseHandler,
 } from './mut-handlers.js';
 
 const {
@@ -148,6 +152,174 @@ export default async ( ) => {
         ],
         helpString: '',
         returns: 'The shifted value(s)',
+    }));
+
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-splice',
+        callback: spliceHandler,
+        namedArgumentList: [
+            SlashCommandNamedArgument.fromProps({
+                name: 'start',
+                description: 'The index to start splicing at.',
+                typeList: [
+                    ARGUMENT_TYPE.NUMBER,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+            SlashCommandNamedArgument.fromProps({
+                name: 'del',
+                description: 'The number of values to remove.',
+                typeList: [
+                    ARGUMENT_TYPE.NUMBER,
+                ],
+            }),
+            SlashCommandNamedArgument.fromProps({
+                name: 'getDel',
+                description: 'If set to true, the removed values are returned instead of the list.',
+                typeList: [
+                    ARGUMENT_TYPE.BOOLEAN,
+                ],
+            }),
+        ],
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The list to splice.',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+            SlashCommandArgument.fromProps({
+                description: 'The values to replace with.',
+                typeList: [
+                    ARGUMENT_TYPE.STRING,
+                    ARGUMENT_TYPE.NUMBER,
+                    ARGUMENT_TYPE.BOOLEAN,
+                    ARGUMENT_TYPE.LIST,
+                    ARGUMENT_TYPE.DICTIONARY,
+                    'variable shorthand',
+                ],
+                acceptsMultiple: true,
+            }),
+        ],
+        splitUnnamedArgument: true,
+        helpString: '',
+        returns: 'The removed value(s) or the mutated list',
+    }));
+
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-copyWithin',
+        callback: copyWithinHandler,
+        namedArgumentList: [
+            SlashCommandNamedArgument.fromProps({
+                name: 'target',
+                description: 'The index to copy to.',
+                typeList: [
+                    ARGUMENT_TYPE.NUMBER,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+            SlashCommandNamedArgument.fromProps({
+                name: 'start',
+                description: 'The index to start copying from.',
+                typeList: [
+                    ARGUMENT_TYPE.NUMBER,
+                    'variable shorthand',
+                ],
+            }),
+            SlashCommandNamedArgument.fromProps({
+                name: 'end',
+                description: 'The index to end copying at.',
+                typeList: [
+                    ARGUMENT_TYPE.NUMBER,
+                    'variable shorthand',
+                ],
+            }),
+        ],
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The list to copy within.',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+        ],
+        helpString: '',
+        returns: 'The mutated list',
+    }));
+
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-fill',
+        callback: fillHandler,
+        namedArgumentList: [
+            SlashCommandNamedArgument.fromProps({
+                name: 'value',
+                description: 'The value to fill with.',
+                typeList: [
+                    ARGUMENT_TYPE.STRING,
+                    ARGUMENT_TYPE.NUMBER,
+                    ARGUMENT_TYPE.BOOLEAN,
+                    ARGUMENT_TYPE.LIST,
+                    ARGUMENT_TYPE.DICTIONARY,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+            SlashCommandNamedArgument.fromProps({
+                name: 'start',
+                description: 'The index to start filling at.',
+                typeList: [
+                    ARGUMENT_TYPE.NUMBER,
+                    'variable shorthand',
+                ],
+            }),
+            SlashCommandNamedArgument.fromProps({
+                name: 'end',
+                description: 'The index to end filling at.',
+                typeList: [
+                    ARGUMENT_TYPE.NUMBER,
+                    'variable shorthand',
+                ],
+            }),
+        ],
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The list to fill.',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+        ],
+        helpString: '',
+        returns: 'The mutated list',
+    }));
+
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-reverse',
+        callback: reverseHandler,
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The list to reverse.',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+        ],
+        helpString: '',
+        returns: 'The reversed list',
     }));
 
 };
