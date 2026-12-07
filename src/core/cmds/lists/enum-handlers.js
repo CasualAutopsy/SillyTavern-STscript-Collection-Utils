@@ -48,7 +48,7 @@ export async function entriesHandler(scope, val) {
         extTagger('The value must be an array.'),
     );
 
-    return JSON.stringify(parsed_list.entries( ));
+    return JSON.stringify(parsed_list.entries( ).toArray( ));
 }
 
 
@@ -81,7 +81,7 @@ export async function keysHandler(scope, val) {
         extTagger('The value must be an array.'),
     );
 
-    return JSON.stringify(parsed_list.keys( ));
+    return JSON.stringify(parsed_list.keys( ).toArray( ));
 }
 
 
@@ -114,7 +114,7 @@ export async function valuesHandler(scope, val) {
         extTagger('The value must be an array.'),
     );
 
-    return JSON.stringify(parsed_list.values( ));
+    return JSON.stringify(parsed_list.values( ).toArray( ));
 }
 
 
