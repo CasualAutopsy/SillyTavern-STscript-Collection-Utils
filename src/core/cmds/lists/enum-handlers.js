@@ -1,3 +1,9 @@
+/**
+ * @file Handlers for the SillyTavern slash commands that enumerate lists.
+ *
+ * @see {@link ./enum-cmds.js} - Where these handlers are used to register the slash commands.
+ */
+
 import { extTagger } from '../../../utils/logging.js';
 
 const { STParse } = STPALib;

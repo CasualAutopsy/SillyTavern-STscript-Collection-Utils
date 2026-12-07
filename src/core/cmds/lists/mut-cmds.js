@@ -1,3 +1,9 @@
+/**
+ * @file Registration of the SillyTavern slash commands that mutate lists.
+ *
+ * @see {@link ./mut-handlers.js} - Where the slash command callbacks are written.
+ */
+
 import {
     pushHandler,
     popHandler,

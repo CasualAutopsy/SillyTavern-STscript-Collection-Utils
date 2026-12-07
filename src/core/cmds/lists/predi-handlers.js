@@ -1,3 +1,9 @@
+/**
+ * @file Handlers for the SillyTavern slash commands that test predicates on lists.
+ *
+ * @see {@link ./predi-cmds.js} - Where these handlers are used to register the slash commands.
+ */
+
 import { extTagger } from '../../../utils/logging.js';
 
 const { STParse } = STPALib;

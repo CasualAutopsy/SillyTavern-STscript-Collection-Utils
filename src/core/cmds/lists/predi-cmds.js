@@ -1,3 +1,9 @@
+/**
+ * @file Registration of the SillyTavern slash commands that test predicates on lists.
+ *
+ * @see {@link ./predi-handlers.js} - Where the slash command callbacks are written.
+ */
+
 import {
     includesHandler,
     isArrayHandler,

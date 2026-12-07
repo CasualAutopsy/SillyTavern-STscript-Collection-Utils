@@ -1,3 +1,9 @@
+/**
+ * @file Registration of the SillyTavern slash commands that transform lists.
+ *
+ * @see {@link ./trans-handlers.js} - Where the slash command callbacks are written.
+ */
+
 import {
     concatHandler,
     flatHandler,

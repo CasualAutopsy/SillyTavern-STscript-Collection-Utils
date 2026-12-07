@@ -1,3 +1,9 @@
+/**
+ * @file Registration of the SillyTavern slash commands that search lists.
+ *
+ * @see {@link ./search-handlers.js} - Where the slash command callbacks are written.
+ */
+
 import {
     atHandler,
     indexOfHandler,
