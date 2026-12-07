@@ -1,9 +1,16 @@
 import {
+    concatHandler,
     flatHandler,
     flatMapHandler,
+    joinHandler,
     mapHandler,
+    ofHandler,
     reduceHandler,
     reduceRightHandler,
+    sliceHandler,
+    toReversedHandler,
+    toSplicedHandler,
+    withHandler,
 } from './trans-handlers.js';
 
 const {
@@ -66,7 +73,7 @@ export default async ( ) => {
                 isRequired: true,
             }),
         ],
-        splitUnnamedArgument: true,
+        splitUnnamedArgument: false,
         helpString: '',
         returns: 'The flattened list',
     }));
@@ -177,6 +184,230 @@ export default async ( ) => {
         splitUnnamedArgument: false,
         helpString: '',
         returns: 'The reduced value',
+    }));
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-join',
+        callback: joinHandler,
+        namedArgumentList: [
+            SlashCommandNamedArgument.fromProps({
+                name: 'separator',
+                description: 'The string to separate the elements with',
+                typeList: [
+                    ARGUMENT_TYPE.STRING,
+                ],
+            }),
+        ],
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The list to join',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+        ],
+        splitUnnamedArgument: false,
+        helpString: '',
+        returns: 'The joined string',
+    }));
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-slice',
+        callback: sliceHandler,
+        namedArgumentList: [
+            SlashCommandNamedArgument.fromProps({
+                name: 'start',
+                description: 'The index to start slicing at',
+                typeList: [
+                    ARGUMENT_TYPE.NUMBER,
+                    'variable shorthand',
+                ],
+            }),
+            SlashCommandNamedArgument.fromProps({
+                name: 'end',
+                description: 'The index to end slicing at',
+                typeList: [
+                    ARGUMENT_TYPE.NUMBER,
+                    'variable shorthand',
+                ],
+            }),
+        ],
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The list to slice',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+        ],
+        splitUnnamedArgument: false,
+        helpString: '',
+        returns: 'The sliced list',
+    }));
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-toReversed',
+        callback: toReversedHandler,
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The list to reverse',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+        ],
+        splitUnnamedArgument: false,
+        helpString: '',
+        returns: 'The reversed list',
+    }));
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-toSpliced',
+        callback: toSplicedHandler,
+        namedArgumentList: [
+            SlashCommandNamedArgument.fromProps({
+                name: 'start',
+                description: 'The index to start splicing at',
+                typeList: [
+                    ARGUMENT_TYPE.NUMBER,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+            SlashCommandNamedArgument.fromProps({
+                name: 'del',
+                description: 'The number of values to remove',
+                typeList: [
+                    ARGUMENT_TYPE.NUMBER,
+                ],
+            }),
+        ],
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The list to splice',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+            SlashCommandArgument.fromProps({
+                description: 'The values to insert',
+                typeList: [
+                    ARGUMENT_TYPE.STRING,
+                    ARGUMENT_TYPE.NUMBER,
+                    ARGUMENT_TYPE.BOOLEAN,
+                    ARGUMENT_TYPE.LIST,
+                    ARGUMENT_TYPE.DICTIONARY,
+                    'variable shorthand',
+                ],
+                acceptsMultiple: true,
+            }),
+        ],
+        splitUnnamedArgument: true,
+        helpString: '',
+        returns: 'The new list',
+    }));
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-with',
+        callback: withHandler,
+        namedArgumentList: [
+            SlashCommandNamedArgument.fromProps({
+                name: 'index',
+                description: 'The index of the element to replace',
+                typeList: [
+                    ARGUMENT_TYPE.NUMBER,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+            SlashCommandNamedArgument.fromProps({
+                name: 'value',
+                description: 'The value to replace the element with',
+                typeList: [
+                    ARGUMENT_TYPE.STRING,
+                    ARGUMENT_TYPE.NUMBER,
+                    ARGUMENT_TYPE.BOOLEAN,
+                    ARGUMENT_TYPE.LIST,
+                    ARGUMENT_TYPE.DICTIONARY,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+        ],
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The list to replace the element in',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+        ],
+        splitUnnamedArgument: false,
+        helpString: '',
+        returns: 'The new list',
+    }));
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-of',
+        callback: ofHandler,
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The values to collect into the list',
+                typeList: [
+                    ARGUMENT_TYPE.STRING,
+                    ARGUMENT_TYPE.NUMBER,
+                    ARGUMENT_TYPE.BOOLEAN,
+                    ARGUMENT_TYPE.LIST,
+                    ARGUMENT_TYPE.DICTIONARY,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+                acceptsMultiple: true,
+            }),
+        ],
+        splitUnnamedArgument: true,
+        helpString: '',
+        returns: 'The new list',
+    }));
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-concat',
+        callback: concatHandler,
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The list to concatenate to',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+            SlashCommandArgument.fromProps({
+                description: 'The values to concatenate',
+                typeList: [
+                    ARGUMENT_TYPE.STRING,
+                    ARGUMENT_TYPE.NUMBER,
+                    ARGUMENT_TYPE.BOOLEAN,
+                    ARGUMENT_TYPE.LIST,
+                    ARGUMENT_TYPE.DICTIONARY,
+                    'variable shorthand',
+                ],
+                acceptsMultiple: true,
+            }),
+        ],
+        splitUnnamedArgument: true,
+        helpString: '',
+        returns: 'The new list',
     }));
 
 };
