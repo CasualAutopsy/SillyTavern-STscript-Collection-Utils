@@ -7,6 +7,8 @@
 import {
     atHandler,
     indexOfHandler,
+    findHandler,
+    findIndexHandler,
 } from './search-handlers.js';
 
 const {
@@ -82,6 +84,76 @@ export default async ( ) => {
         splitUnnamedArgument: true,
         helpString: '',
         returns: 'The index of the item.',
+    }));
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-find',
+        callback: findHandler,
+        namedArgumentList: [
+            SlashCommandNamedArgument.fromProps({
+                name: 'list',
+                description: 'The list to find a matching item in.',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+            SlashCommandNamedArgument.fromProps({
+                name: 'last',
+                description: 'If set to true, the last matching item is returned instead of the first.',
+                typeList: [
+                    ARGUMENT_TYPE.BOOLEAN,
+                ],
+            }),
+        ],
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The closure to test each item with.',
+                typeList: [
+                    ARGUMENT_TYPE.CLOSURE,
+                ],
+                isRequired: true,
+            }),
+        ],
+        splitUnnamedArgument: false,
+        helpString: '',
+        returns: 'The first matching item.',
+    }));
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-findIndex',
+        callback: findIndexHandler,
+        namedArgumentList: [
+            SlashCommandNamedArgument.fromProps({
+                name: 'list',
+                description: 'The list to find a matching item in.',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+            SlashCommandNamedArgument.fromProps({
+                name: 'last',
+                description: 'If set to true, the index of the last matching item is returned instead of the first.',
+                typeList: [
+                    ARGUMENT_TYPE.BOOLEAN,
+                ],
+            }),
+        ],
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The closure to test each item with.',
+                typeList: [
+                    ARGUMENT_TYPE.CLOSURE,
+                ],
+                isRequired: true,
+            }),
+        ],
+        splitUnnamedArgument: false,
+        helpString: '',
+        returns: 'The index of the first matching item.',
     }));
 
 };
