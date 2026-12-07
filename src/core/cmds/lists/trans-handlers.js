@@ -595,3 +595,376 @@ export async function reduceRightHandler(args, val) {
         ? acc
         : JSON.stringify(acc);
 }
+
+/**
+ * STscript CMD `/list-join` — Joins the elements of a list into a string.
+ *
+ * The unnamed argument `val` is resolved from either a
+ * variable shorthand or a literal string into a list.
+ *
+ * The optional `separator` named argument is the string to separate
+ * the elements with and defaults to a comma.
+ *
+ * @param {NamedArguments} args - Named arguments and STscript scope.
+ * @param {UnnamedArguments} val - The list to join.
+ *
+ * @returns {Promise<string>} The joined string.
+ *
+ * @throws {TypeError} if `val` is a closure.
+ * @throws {TypeError} if `args.separator` is a closure.
+ * @throws {TypeError} if `val` does not resolve to an array.
+ */
+export async function joinHandler(args, val) {
+
+    STPALib.STAssert.isString(
+        val,
+        extTagger('The value can not be a closure.'),
+    );
+
+    let separator = ',';
+    if (typeof args.separator !== 'undefined') {
+        STPALib.STAssert.isString(
+            args.separator,
+            extTagger('The \'separator\' argument can not be a closure.'),
+        );
+
+        separator = args.separator;
+    }
+
+    const list = STParse.varParse(val, args._scope);
+    STPALib.STAssert.isArray(
+        list,
+        extTagger('The value must be an array.'),
+    );
+
+    return list.join(separator);
+}
+
+/**
+ * STscript CMD `/list-slice` — Extracts a section of a list, from start up to, but not including, end.
+ *
+ * The unnamed argument `val` is resolved from either a
+ * variable shorthand or a literal string into a list.
+ *
+ * The optional `start` named argument is the index to start extracting at
+ * and defaults to the start of the list.
+ * The optional `end` named argument is the index to end extracting at
+ * and defaults to the end of the list.
+ * Negative indices count back from the end of the list.
+ *
+ * @param {NamedArguments} args - Named arguments and STscript scope.
+ * @param {UnnamedArguments} val - The list to slice.
+ *
+ * @returns {Promise<string>} The sliced list as a JSON string.
+ *
+ * @throws {TypeError} if `val` is a closure.
+ * @throws {TypeError} if `args.start` is a closure.
+ * @throws {TypeError} if `args.end` is a closure.
+ * @throws {TypeError} if `val` does not resolve to an array.
+ * @throws {Error} if `args.start` is not a valid integer.
+ * @throws {Error} if `args.end` is not a valid integer.
+ */
+export async function sliceHandler(args, val) {
+
+    STPALib.STAssert.isString(
+        val,
+        extTagger('The value can not be a closure.'),
+    );
+
+    let start;
+    if (typeof args.start !== 'undefined') {
+        STPALib.STAssert.isString(
+            args.start,
+            extTagger('The \'start\' argument can not be a closure.'),
+        );
+
+        start = STParse.toInteger(args.start);
+    }
+
+    let end;
+    if (typeof args.end !== 'undefined') {
+        STPALib.STAssert.isString(
+            args.end,
+            extTagger('The \'end\' argument can not be a closure.'),
+        );
+
+        end = STParse.toInteger(args.end);
+    }
+
+    const list = STParse.varParse(val, args._scope);
+    STPALib.STAssert.isArray(
+        list,
+        extTagger('The value must be an array.'),
+    );
+
+    return JSON.stringify(list.slice(start, end));
+}
+
+/**
+ * STscript CMD `/list-toReversed` — Reverses a list, and returns a new reversed list.
+ *
+ * The unnamed argument `val` is resolved from either a
+ * variable shorthand or a literal string into a list.
+ *
+ * The list itself is not mutated; the reversed copy is returned as a JSON string.
+ *
+ * @param {NamedArguments} args - Named arguments and STscript scope.
+ * @param {UnnamedArguments} val - The list to reverse.
+ *
+ * @returns {Promise<string>} The reversed list as a JSON string.
+ *
+ * @throws {TypeError} if `val` is a closure.
+ * @throws {TypeError} if `val` does not resolve to an array.
+ */
+export async function toReversedHandler(args, val) {
+
+    STPALib.STAssert.isString(
+        val,
+        extTagger('The value can not be a closure.'),
+    );
+
+    const list = STParse.varParse(val, args._scope);
+    STPALib.STAssert.isArray(
+        list,
+        extTagger('The value must be an array.'),
+    );
+
+    return JSON.stringify(list.toReversed( ));
+}
+
+/**
+ * STscript CMD `/list-toSpliced` — Splices values into a list, and returns a new list with the changes applied.
+ *
+ * The unnamed argument `val` is either a variable shorthand or an array of
+ * the variable shorthand followed by the values to insert.
+ *
+ * The target list is resolved, and the `start` argument is parsed into the
+ * index to start splicing at. The `del` argument is the number of values to
+ * remove and defaults to `0`. If `val` is an array, the rest of the unnamed
+ * arguments are parsed into values from shorthand/string literals and inserted
+ * at the `start` index.
+ *
+ * The list itself is not mutated; the new list is returned as a JSON string.
+ *
+ * @param {NamedArguments} args - The start and del arguments,
+ * and the STscript scope.
+ * @param {UnnamedArguments} val - The list to splice, optionally followed
+ * by the values to insert.
+ *
+ * @returns {Promise<string>} The new list as a JSON string.
+ *
+ * @throws {TypeError} if `val` or any of its elements are `SlashCommandClosure`.
+ * @throws {TypeError} if the `start` argument is a `SlashCommandClosure`.
+ * @throws {TypeError} if the `del` argument is a `SlashCommandClosure`.
+ * @throws {TypeError} if the list does not resolve to an array.
+ * @throws {Error} if `args.start` is not a valid integer.
+ * @throws {Error} if `args.del` is not a valid integer.
+ */
+export async function toSplicedHandler(args, val) {
+
+    const is_arr = Array.isArray(val);
+
+    if (is_arr) {
+        STPALib.STAssert.isStringArray(
+            val,
+            extTagger('None of the unnamed args can be closures.'),
+        );
+    } else {
+        STPALib.STAssert.isString(
+            val,
+            extTagger('The value can not be a closure.'),
+        );
+    }
+
+    STPALib.STAssert.isString(
+        args.start,
+        extTagger('The \'start\' argument can not be a closure.'),
+    );
+
+    let delete_count;
+    if (args.del === undefined) {
+        delete_count = 0;
+    } else {
+        STPALib.STAssert.isString(
+            args.del,
+            extTagger('The \'del\' argument can not be a closure.'),
+        );
+
+        delete_count = STParse.toInteger(args.del);
+    }
+
+    const start = STParse.toInteger(args.start);
+
+    let list;
+    if (is_arr) {
+        list = STParse.varParse(
+            /** @type {string} */
+            (val.shift( )),
+            args._scope,
+        );
+    } else {
+        list = STParse.varParse(val, args._scope);
+    }
+    STPALib.STAssert.isArray(
+        list,
+        extTagger('The first unnamed argument must be an array.'),
+    );
+
+    const sources = [ ];
+    if (is_arr) {
+        val.forEach((item) => {
+            sources.push(STParse.varParse(item, args._scope));
+        });
+    }
+
+    return JSON.stringify(list.toSpliced(start, delete_count, ...sources));
+}
+
+/**
+ * STscript CMD `/list-with` — Replaces the element at an index, and returns a new list.
+ *
+ * The unnamed argument `val` is resolved from either a
+ * variable shorthand or a literal string into a list.
+ *
+ * The `index` named argument is the index of the element to replace,
+ * and negative indices count back from the end of the list.
+ * The `value` named argument is resolved from either a
+ * variable shorthand or a literal string into the replacement value.
+ *
+ * The list itself is not mutated; the new list is returned as a JSON string.
+ *
+ * @param {NamedArguments} args - The index and value arguments,
+ * and the STscript scope.
+ * @param {UnnamedArguments} val - The list to replace the element in.
+ *
+ * @returns {Promise<string>} The new list as a JSON string.
+ *
+ * @throws {TypeError} if `val` is a closure.
+ * @throws {TypeError} if the `index` argument is a `SlashCommandClosure`.
+ * @throws {TypeError} if the `value` argument is a `SlashCommandClosure`.
+ * @throws {TypeError} if `val` does not resolve to an array.
+ * @throws {Error} if `args.index` is not a valid integer.
+ */
+export async function withHandler(args, val) {
+
+    STPALib.STAssert.isString(
+        val,
+        extTagger('The value can not be a closure.'),
+    );
+    STPALib.STAssert.isString(
+        args.index,
+        extTagger('The \'index\' argument can not be a closure.'),
+    );
+    STPALib.STAssert.isString(
+        args.value,
+        extTagger('The \'value\' argument can not be a closure.'),
+    );
+
+    const index = STParse.toInteger(args.index);
+    const value = STParse.varParse(args.value, args._scope);
+
+    const list = STParse.varParse(val, args._scope);
+    STPALib.STAssert.isArray(
+        list,
+        extTagger('The value must be an array.'),
+    );
+
+    return JSON.stringify(list.with(index, value));
+}
+
+/**
+ * STscript CMD `/list-of` — Creates a new list from the values of the unnamed arguments.
+ *
+ * The unnamed arguments `vals` are parsed into values from
+ * shorthand/string literals and collected into the new list.
+ *
+ * @param {NamedArguments} args - The STscript scope.
+ * @param {UnnamedArguments} vals - The values to collect into the list.
+ *
+ * @returns {Promise<string>} The new list as a JSON string.
+ *
+ * @throws {TypeError} if any elements of `vals` are `SlashCommandClosure`.
+ * @throws {TypeError} if `vals` is not an array of unnamed arguments.
+ */
+export async function ofHandler(args, vals) {
+
+    if (Array.isArray(vals)) {
+        STPALib.STAssert.isStringArray(
+            vals,
+            extTagger('None of the unnamed args can be closures.'),
+        );
+    } else {
+        throw new TypeError(
+            extTagger('Expected at least 1 unnamed argument.'),
+        );
+    }
+
+    const sources = vals.map((item) => {
+        return STParse.varParse(item, args._scope);
+    });
+
+    return JSON.stringify(sources);
+}
+
+/**
+ * STscript CMD `/list-concat` — Concatenates values to a list, and returns a new list.
+ *
+ * The unnamed argument `val` is either a variable shorthand or an array of
+ * the variable shorthand followed by the values to concatenate.
+ *
+ * The target list is resolved, and if `val` is an array, the rest of the
+ * unnamed arguments are parsed into values from shorthand/string literals
+ * and concatenated to the end of the list. Values that resolve to arrays
+ * are flattened into the list one level deep.
+ *
+ * The list itself is not mutated; the new list is returned as a JSON string.
+ *
+ * @param {NamedArguments} args - The STscript scope.
+ * @param {UnnamedArguments} val - The list to concatenate to, optionally
+ * followed by the values to concatenate.
+ *
+ * @returns {Promise<string>} The new list as a JSON string.
+ *
+ * @throws {TypeError} if `val` or any of its elements are `SlashCommandClosure`.
+ * @throws {TypeError} if the list does not resolve to an array.
+ */
+export async function concatHandler(args, val) {
+
+    const is_arr = Array.isArray(val);
+
+    if (is_arr) {
+        STPALib.STAssert.isStringArray(
+            val,
+            extTagger('None of the unnamed args can be closures.'),
+        );
+    } else {
+        STPALib.STAssert.isString(
+            val,
+            extTagger('The value can not be a closure.'),
+        );
+    }
+
+    let list;
+    if (is_arr) {
+        list = STParse.varParse(
+            /** @type {string} */
+            (val.shift( )),
+            args._scope,
+        );
+    } else {
+        list = STParse.varParse(val, args._scope);
+    }
+    STPALib.STAssert.isArray(
+        list,
+        extTagger('The first unnamed argument must be an array.'),
+    );
+
+    const sources = [ ];
+    if (is_arr) {
+        val.forEach((item) => {
+            sources.push(STParse.varParse(item, args._scope));
+        });
+    }
+
+    return JSON.stringify(list.concat(...sources));
+}
