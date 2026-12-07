@@ -810,6 +810,7 @@ export async function toSplicedHandler(args, val) {
         extTagger('The first unnamed argument must be an array.'),
     );
 
+    /** @type {unknown[ ]} */
     const sources = [ ];
     if (is_arr) {
         val.forEach((item) => {
@@ -959,6 +960,7 @@ export async function concatHandler(args, val) {
         extTagger('The first unnamed argument must be an array.'),
     );
 
+    /** @type {unknown[ ]} */
     const sources = [ ];
     if (is_arr) {
         val.forEach((item) => {
