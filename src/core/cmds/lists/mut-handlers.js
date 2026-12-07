@@ -68,7 +68,10 @@ export async function pushHandler(args, vals) {
     );
 
     const list = get( );
-    STPALib.STAssert.isArray(list, extTagger('The first unnamed argument must be an array.'));
+    STPALib.STAssert.isArray(
+        list,
+        extTagger('The first unnamed argument must be an array.'),
+    );
 
     const sources = vals.map((item) => {
         return STParse.varParse(item, args._scope);
