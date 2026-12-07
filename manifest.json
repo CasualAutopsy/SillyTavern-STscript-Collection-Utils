@@ -2,7 +2,8 @@
     "display_name": "STscript Collection Utils",
     "loading_order": 100,
     "dependencies": [
-        "third-party/STLibs-Parse-and-Assert"
+        "third-party/STLibs-Parse-and-Assert",
+        "third-party/STLibs-Unstable-Context"
     ],
     "js": "dist/main.bundled.js",
     "author": "EquinoxPsychosis",
