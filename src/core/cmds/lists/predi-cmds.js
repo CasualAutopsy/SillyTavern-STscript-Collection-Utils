@@ -7,6 +7,8 @@
 import {
     includesHandler,
     isArrayHandler,
+    everyHandler,
+    someHandler,
 } from './predi-handlers.js';
 
 const {
@@ -65,6 +67,62 @@ export default async ( ) => {
         splitUnnamedArgument: false,
         helpString: '',
         returns: 'Whether the value is a list.',
+    }));
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-every',
+        callback: everyHandler,
+        namedArgumentList: [
+            SlashCommandNamedArgument.fromProps({
+                name: 'list',
+                description: 'The list to test every item of.',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+        ],
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The closure to test each item with.',
+                typeList: [
+                    ARGUMENT_TYPE.CLOSURE,
+                ],
+                isRequired: true,
+            }),
+        ],
+        splitUnnamedArgument: false,
+        helpString: '',
+        returns: 'Whether every item passed the closure.',
+    }));
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'list-some',
+        callback: someHandler,
+        namedArgumentList: [
+            SlashCommandNamedArgument.fromProps({
+                name: 'list',
+                description: 'The list to test the items of.',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    'variable shorthand',
+                ],
+                isRequired: true,
+            }),
+        ],
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The closure to test each item with.',
+                typeList: [
+                    ARGUMENT_TYPE.CLOSURE,
+                ],
+                isRequired: true,
+            }),
+        ],
+        splitUnnamedArgument: false,
+        helpString: '',
+        returns: 'Whether at least one item passed the closure.',
     }));
 
 };
