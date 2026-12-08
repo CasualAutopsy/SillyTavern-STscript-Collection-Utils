@@ -22,7 +22,8 @@ const {
 const { EnumProviders } = STPALib;
 
 
-const shorthandEnum = EnumProviders.shorthandEnum('all');
+const shorthandDictProv = EnumProviders.shorthandAndTypeEnum('all', 'dictionary');
+const shorthandAllProv = EnumProviders.shorthandAndTypeEnum('all', 'all');
 
 export default async ( ) => {
 
@@ -36,7 +37,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandDictProv,
+                forceEnum: true,
                 isRequired: true,
             }),
             SlashCommandArgument.fromProps({
@@ -49,7 +51,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandAllProv,
+                forceEnum: true,
                 isRequired: true,
                 acceptsMultiple: true,
             }),
@@ -82,7 +85,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandAllProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -93,7 +97,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandDictProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -122,7 +127,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandDictProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -141,7 +147,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandDictProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],

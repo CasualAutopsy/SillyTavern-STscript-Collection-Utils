@@ -23,7 +23,7 @@ const {
 const { EnumProviders } = STPALib;
 
 
-const shorthandEnum = EnumProviders.shorthandEnum('all');
+const shorthandDictProv = EnumProviders.shorthandAndTypeEnum('all', 'dictionary');
 
 export default async ( ) => {
 
@@ -38,7 +38,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandDictProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -67,7 +68,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandDictProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -107,7 +109,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandDictProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -136,7 +139,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandDictProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -155,7 +159,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandDictProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],

@@ -30,7 +30,10 @@ const {
 const { EnumProviders } = STPALib;
 
 
-const shorthandEnum = EnumProviders.shorthandEnum('all');
+const numProv = EnumProviders.typeEnum('number');
+
+const shorthandListProv = EnumProviders.shorthandAndTypeEnum('all', 'list');
+const shorthandAllProv = EnumProviders.shorthandAndTypeEnum('all', 'all');
 
 export default async ( ) => {
 
@@ -45,7 +48,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -73,6 +77,8 @@ export default async ( ) => {
                 typeList: [
                     ARGUMENT_TYPE.NUMBER,
                 ],
+                enumProvider: numProv,
+                forceEnum: true,
             }),
         ],
         unnamedArgumentList: [
@@ -82,7 +88,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -102,7 +109,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -131,7 +139,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
             SlashCommandNamedArgument.fromProps({
@@ -145,7 +154,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandAllProv,
+                forceEnum: true,
             }),
         ],
         unnamedArgumentList: [
@@ -173,7 +183,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
             SlashCommandNamedArgument.fromProps({
@@ -187,7 +198,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandAllProv,
+                forceEnum: true,
             }),
         ],
         unnamedArgumentList: [
@@ -223,7 +235,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -241,18 +254,18 @@ export default async ( ) => {
                 description: 'The index to start slicing at',
                 typeList: [
                     ARGUMENT_TYPE.NUMBER,
-                    'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: numProv,
+                forceEnum: true,
             }),
             SlashCommandNamedArgument.fromProps({
                 name: 'end',
                 description: 'The index to end slicing at',
                 typeList: [
                     ARGUMENT_TYPE.NUMBER,
-                    'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: numProv,
+                forceEnum: true,
             }),
         ],
         unnamedArgumentList: [
@@ -262,7 +275,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -281,7 +295,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -299,9 +314,9 @@ export default async ( ) => {
                 description: 'The index to start splicing at',
                 typeList: [
                     ARGUMENT_TYPE.NUMBER,
-                    'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: numProv,
+                forceEnum: true,
                 isRequired: true,
             }),
             SlashCommandNamedArgument.fromProps({
@@ -310,6 +325,8 @@ export default async ( ) => {
                 typeList: [
                     ARGUMENT_TYPE.NUMBER,
                 ],
+                enumProvider: numProv,
+                forceEnum: true,
             }),
         ],
         unnamedArgumentList: [
@@ -319,7 +336,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
             SlashCommandArgument.fromProps({
@@ -332,7 +350,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandAllProv,
+                forceEnum: true,
                 acceptsMultiple: true,
             }),
         ],
@@ -350,9 +369,9 @@ export default async ( ) => {
                 description: 'The index of the element to replace',
                 typeList: [
                     ARGUMENT_TYPE.NUMBER,
-                    'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: numProv,
+                forceEnum: true,
                 isRequired: true,
             }),
             SlashCommandNamedArgument.fromProps({
@@ -366,7 +385,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandAllProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -377,7 +397,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -400,7 +421,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandAllProv,
+                forceEnum: true,
                 isRequired: true,
                 acceptsMultiple: true,
             }),
@@ -420,7 +442,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
             SlashCommandArgument.fromProps({
@@ -433,7 +456,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandAllProv,
+                forceEnum: true,
                 acceptsMultiple: true,
             }),
         ],

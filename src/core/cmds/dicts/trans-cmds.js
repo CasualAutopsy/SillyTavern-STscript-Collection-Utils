@@ -22,7 +22,9 @@ const {
 const { EnumProviders } = STPALib;
 
 
-const shorthandEnum = EnumProviders.shorthandEnum('all');
+const shorthandListProv = EnumProviders.shorthandAndTypeEnum('all', 'list');
+const shorthandDictProv = EnumProviders.shorthandAndTypeEnum('all', 'dictionary');
+const shorthandAllProv = EnumProviders.shorthandAndTypeEnum('all', 'all');
 
 export default async ( ) => {
 
@@ -37,7 +39,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandDictProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -66,7 +69,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandDictProv,
+                forceEnum: true,
                 isRequired: true,
             }),
             SlashCommandNamedArgument.fromProps({
@@ -80,7 +84,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandAllProv,
+                forceEnum: true,
             }),
         ],
         unnamedArgumentList: [
@@ -107,7 +112,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -127,7 +133,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],

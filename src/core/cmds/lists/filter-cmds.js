@@ -23,7 +23,7 @@ const {
 const { EnumProviders } = STPALib;
 
 
-const shorthandEnum = EnumProviders.shorthandEnum('all');
+const shorthandListProv = EnumProviders.shorthandAndTypeEnum('all', 'list');
 
 export default async ( ) => {
 
@@ -38,7 +38,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],

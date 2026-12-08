@@ -22,7 +22,9 @@ const {
 const { EnumProviders } = STPALib;
 
 
-const shorthandEnum = EnumProviders.shorthandEnum('all');
+const numProv = EnumProviders.typeEnum('number');
+
+const shorthandListProv = EnumProviders.shorthandAndTypeEnum('all', 'list');
 
 export default async ( ) => {
 
@@ -36,6 +38,8 @@ export default async ( ) => {
                 typeList: [
                     ARGUMENT_TYPE.NUMBER,
                 ],
+                enumProvider: numProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -46,7 +50,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -84,7 +89,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -104,7 +110,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
             SlashCommandNamedArgument.fromProps({
@@ -140,7 +147,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
             SlashCommandNamedArgument.fromProps({

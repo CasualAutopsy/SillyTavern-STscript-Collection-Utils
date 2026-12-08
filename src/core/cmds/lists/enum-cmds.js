@@ -27,7 +27,7 @@ const {
 const { EnumProviders } = STPALib;
 
 
-const shorthandEnum = EnumProviders.shorthandEnum('all');
+const shorthandListProv = EnumProviders.shorthandAndTypeEnum('all', 'list');
 
 export default async ( ) => {
 
@@ -41,7 +41,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -63,7 +64,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -85,7 +87,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -108,7 +111,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
-                enumProvider: shorthandEnum,
+                enumProvider: shorthandListProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
@@ -141,9 +145,22 @@ export default async ( ) => {
 /list-forEach list=["a","b","c"] {:
     /echo {{var::index}}: {{var::item}} |
     /echo {{var::list}} |
-:} |
+:}|
                     `.trim( ),
-                    'Echoes each item of the "my_list" chat variable with its index.',
+                    'Echos the current item and it\'s index along with the list the command is iterating over.',
+                ],
+                [
+                    `
+/let num_list [1,2,3] |
+/let new_list [] |
+
+/list-forEach list=@num_list {:
+    /list-push @new_list {{var::item}} |
+:}|
+
+/echo {{var::new_list}} |
+                    `.trim( ),
+                    'Pushes each value from "num_list" to "new_list", then echos the new list.',
                 ],
             ],
         ),
