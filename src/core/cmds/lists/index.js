@@ -1,3 +1,6 @@
+/**
+ * @file Registration of the list command families.
+ */
 import enumCMDs from './enum-cmds.js';
 import filterCMDs from './filter-cmds.js';
 import mutCMDs from './mut-cmds.js';
