@@ -5,14 +5,10 @@
  */
 
 import {
-    entriesHandler,
     forEachHandler,
-    keysHandler,
-    valuesHandler,
 } from './enum-handlers.js';
 
 import {
-    simpleHelp,
     complexHelp,
 } from '../../../utils/help-strings.js';
 
@@ -30,75 +26,6 @@ const { EnumProviders } = STPALib;
 const shorthandListProv = EnumProviders.shorthandAndTypeEnum('all', 'list');
 
 export default async ( ) => {
-
-    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
-        name: 'list-entries',
-        callback: entriesHandler,
-        unnamedArgumentList: [
-            SlashCommandArgument.fromProps({
-                description: 'The list to get entries from',
-                typeList: [
-                    ARGUMENT_TYPE.LIST,
-                    'variable shorthand',
-                ],
-                enumProvider: shorthandListProv,
-                forceEnum: true,
-                isRequired: true,
-            }),
-        ],
-        splitUnnamedArgument: false,
-        helpString: simpleHelp([
-            'Enumerates a list as a JSON array of <code>[index, value]</code> pairs.',
-            'The list can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a JSON array.',
-        ]),
-        returns: 'A tuple of a list\'s indices and values',
-    }));
-
-    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
-        name: 'list-keys',
-        callback: keysHandler,
-        unnamedArgumentList: [
-            SlashCommandArgument.fromProps({
-                description: 'The list to get keys from',
-                typeList: [
-                    ARGUMENT_TYPE.LIST,
-                    'variable shorthand',
-                ],
-                enumProvider: shorthandListProv,
-                forceEnum: true,
-                isRequired: true,
-            }),
-        ],
-        splitUnnamedArgument: false,
-        helpString: simpleHelp([
-            'Enumerates a list as a JSON array of its indices.',
-            'The list can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a JSON array.',
-        ]),
-        returns: 'A list of a list\'s indices',
-    }));
-
-    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
-        name: 'list-values',
-        callback: valuesHandler,
-        unnamedArgumentList: [
-            SlashCommandArgument.fromProps({
-                description: 'The list to get values from',
-                typeList: [
-                    ARGUMENT_TYPE.LIST,
-                    'variable shorthand',
-                ],
-                enumProvider: shorthandListProv,
-                forceEnum: true,
-                isRequired: true,
-            }),
-        ],
-        splitUnnamedArgument: false,
-        helpString: simpleHelp([
-            'Enumerates a list as a JSON array of its values.',
-            'The list can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a JSON array.',
-        ]),
-        returns: 'A list of a list\'s values',
-    }));
 
     SlashCommandParser.addCommandObject(SlashCommand.fromProps({
         name: 'list-forEach',
