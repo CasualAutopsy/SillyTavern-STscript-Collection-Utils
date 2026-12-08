@@ -2,6 +2,167 @@
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
+/***/ 181
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  A: () => (/* binding */ colls)
+});
+
+// EXTERNAL MODULE: ./src/utils/logging.js
+var logging = __webpack_require__(974);
+;// ./src/core/cmds/colls/enum-handlers.js
+
+const { STParse } = STPALib;
+async function entriesHandler(scope, val) {
+  STPALib.STAssert.isString(
+    val,
+    (0,logging/* extTagger */.Ob)("The value can not be a closure.")
+  );
+  const parsed_coll = STParse.varParse(val, scope._scope);
+  if (Array.isArray(parsed_coll)) {
+    return JSON.stringify(parsed_coll.entries().toArray());
+  }
+  STPALib.STAssert.isObject(
+    parsed_coll,
+    (0,logging/* extTagger */.Ob)("The value must be an array or an object.")
+  );
+  return JSON.stringify(Object.entries(parsed_coll));
+}
+async function keysHandler(scope, val) {
+  STPALib.STAssert.isString(
+    val,
+    (0,logging/* extTagger */.Ob)("The value can not be a closure.")
+  );
+  const parsed_coll = STParse.varParse(val, scope._scope);
+  if (Array.isArray(parsed_coll)) {
+    return JSON.stringify(parsed_coll.keys().toArray());
+  }
+  STPALib.STAssert.isObject(
+    parsed_coll,
+    (0,logging/* extTagger */.Ob)("The value must be an array or an object.")
+  );
+  return JSON.stringify(Object.keys(parsed_coll));
+}
+async function valuesHandler(scope, val) {
+  STPALib.STAssert.isString(
+    val,
+    (0,logging/* extTagger */.Ob)("The value can not be a closure.")
+  );
+  const parsed_coll = STParse.varParse(val, scope._scope);
+  if (Array.isArray(parsed_coll)) {
+    return JSON.stringify(parsed_coll.values().toArray());
+  }
+  STPALib.STAssert.isObject(
+    parsed_coll,
+    (0,logging/* extTagger */.Ob)("The value must be an array or an object.")
+  );
+  return JSON.stringify(Object.values(parsed_coll));
+}
+
+// EXTERNAL MODULE: ./src/utils/help-strings.js
+var help_strings = __webpack_require__(827);
+;// ./src/core/cmds/colls/enum-cmds.js
+
+
+const {
+  SlashCommand,
+  SlashCommandParser,
+  SlashCommandArgument,
+  ARGUMENT_TYPE
+} = SillyTavern.getContext();
+const { EnumProviders } = STPALib;
+const shorthandCollProv = EnumProviders.shorthandAndTypeEnum("all", "list", "dictionary");
+/* harmony default export */ const enum_cmds = (async () => {
+  SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+    name: "coll-entries",
+    aliases: ["list-entries", "dict-entries"],
+    callback: entriesHandler,
+    unnamedArgumentList: [
+      SlashCommandArgument.fromProps({
+        description: "The collection to get entries from",
+        typeList: [
+          ARGUMENT_TYPE.LIST,
+          ARGUMENT_TYPE.DICTIONARY,
+          "variable shorthand"
+        ],
+        enumProvider: shorthandCollProv,
+        forceEnum: true,
+        isRequired: true
+      })
+    ],
+    splitUnnamedArgument: false,
+    helpString: (0,help_strings/* simpleHelp */.Q)([
+      "Enumerates a collection \u2014 a list or a dict \u2014 as a JSON array of pairs.",
+      "Lists are enumerated as <code>[index, value]</code> pairs; dicts as <code>[key, value]</code> pairs.",
+      "The collection can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a literal JSON array or object."
+    ]),
+    returns: "A tuple of the collection's indices or keys and their values"
+  }));
+  SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+    name: "coll-keys",
+    aliases: ["list-keys", "dict-keys"],
+    callback: keysHandler,
+    unnamedArgumentList: [
+      SlashCommandArgument.fromProps({
+        description: "The collection to get keys from",
+        typeList: [
+          ARGUMENT_TYPE.LIST,
+          ARGUMENT_TYPE.DICTIONARY,
+          "variable shorthand"
+        ],
+        enumProvider: shorthandCollProv,
+        forceEnum: true,
+        isRequired: true
+      })
+    ],
+    splitUnnamedArgument: false,
+    helpString: (0,help_strings/* simpleHelp */.Q)([
+      "Enumerates a collection \u2014 a list or a dict \u2014 as a JSON array.",
+      "Lists are enumerated as their indices; dicts as their keys.",
+      "The collection can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a literal JSON array or object."
+    ]),
+    returns: "A list of the collection's indices or keys"
+  }));
+  SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+    name: "coll-values",
+    aliases: ["list-values", "dict-values"],
+    callback: valuesHandler,
+    unnamedArgumentList: [
+      SlashCommandArgument.fromProps({
+        description: "The collection to get values from",
+        typeList: [
+          ARGUMENT_TYPE.LIST,
+          ARGUMENT_TYPE.DICTIONARY,
+          "variable shorthand"
+        ],
+        enumProvider: shorthandCollProv,
+        forceEnum: true,
+        isRequired: true
+      })
+    ],
+    splitUnnamedArgument: false,
+    helpString: (0,help_strings/* simpleHelp */.Q)([
+      "Enumerates a collection \u2014 a list or a dict \u2014 as a JSON array of its values.",
+      "The collection can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a literal JSON array or object."
+    ]),
+    returns: "A list of the collection's values"
+  }));
+});
+__webpack_require__.dn(enum_cmds);
+
+;// ./src/core/cmds/colls/index.js
+
+/* harmony default export */ const colls = (async () => {
+  enum_cmds();
+});
+__webpack_require__.dn(colls);
+
+
+/***/ },
+
 /***/ 933
 (__webpack_module__, __webpack_exports__, __webpack_require__) {
 
@@ -1311,15 +1472,18 @@ __webpack_async_result__();
 (__webpack_module__, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
-/* harmony import */ var _dicts_index_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(933);
-/* harmony import */ var _lists_index_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(309);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_dicts_index_js__WEBPACK_IMPORTED_MODULE_0__, _lists_index_js__WEBPACK_IMPORTED_MODULE_1__]);
-([_dicts_index_js__WEBPACK_IMPORTED_MODULE_0__, _lists_index_js__WEBPACK_IMPORTED_MODULE_1__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+/* harmony import */ var _colls_index_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(181);
+/* harmony import */ var _dicts_index_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(933);
+/* harmony import */ var _lists_index_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(309);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_dicts_index_js__WEBPACK_IMPORTED_MODULE_1__, _lists_index_js__WEBPACK_IMPORTED_MODULE_2__]);
+([_dicts_index_js__WEBPACK_IMPORTED_MODULE_1__, _lists_index_js__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
-  (0,_dicts_index_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)();
-  (0,_lists_index_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)();
+  (0,_colls_index_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)();
+  (0,_dicts_index_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)();
+  (0,_lists_index_js__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A)();
 });
 __webpack_require__.dn(__WEBPACK_DEFAULT_EXPORT__);
 
@@ -3906,9 +4070,9 @@ __webpack_async_result__();
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Q: () => (/* binding */ simpleHelp),
 /* harmony export */   q: () => (/* binding */ complexHelp)
 /* harmony export */ });
-/* unused harmony export simpleHelp */
 function simpleHelp(str) {
   let help_string = "<p>";
   if (Array.isArray(str)) {
