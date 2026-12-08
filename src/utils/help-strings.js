@@ -1,10 +1,17 @@
-
+/**
+ * @file Helpers that build the help strings shown by the
+ * STscript slash commands auto-complete menu.
+ */
 
 /**
+ * Builds a simple help string for a slash command.
  *
- * @param {string|string[]} str
+ * The help text is wrapped in a `<p>` element, and the `!%` and `/%`
+ * markers are replaced with `<code>` and `</code>`.
  *
- * @returns {string}
+ * @param {string|string[]} str - The help text, or the lines of help text joined with newlines.
+ *
+ * @returns {string} The help string as HTML.
  */
 export function simpleHelp(str) {
     let help_string = '<p>';
@@ -30,11 +37,17 @@ export function simpleHelp(str) {
  */
 
 /**
+ * Builds a complex help string for a slash command.
  *
- * @param {HelpDescription} description
- * @param {HelpExamples} examples
+ * The description paragraphs are wrapped in `<p>` elements inside a `<div>`,
+ * and the examples are rendered as a list of `<pre><code>` blocks with their
+ * descriptions. The `!%` and `/%` markers in the description and in the example
+ * descriptions are replaced with `<code>` and `</code>`.
  *
- * @returns {string}
+ * @param {HelpDescription} description - The help text paragraphs; each entry is either a single string or an array of lines joined with newlines.
+ * @param {HelpExamples} examples - The examples as `[script, description]` pairs; the script is shown verbatim in a code block.
+ *
+ * @returns {string} The help string as HTML.
  */
 export function complexHelp(description, examples) {
 
