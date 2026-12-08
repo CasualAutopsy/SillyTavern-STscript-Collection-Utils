@@ -5,13 +5,9 @@
  */
 
 import { extTagger } from '../../../utils/logging.js';
+import { scopeBreaker, closureArgHandler } from '../../../utils/closures.js';
 
 const { STParse } = STPALib;
-
-const {
-    SlashCommandNamedArgumentAssignment,
-    SlashCommandBreakController,
-} = await getUnstableContext.category('$SlashCommand/Closures');
 
 /**
  * @typedef {import('/scripts/slash-commands/SlashCommand.js').NamedArguments} NamedArguments
@@ -58,38 +54,8 @@ export async function filterHandler(args, val) {
         extTagger('The \'list\' argument must be an array.'),
     );
 
-    const closure = val;
-    if (closure.argumentList.length === 0) {
-        const arg = new SlashCommandNamedArgumentAssignment( );
-        arg.name = 'item';
-        closure.argumentList.push(arg);
-    }
-    if (closure.argumentList.length === 1) {
-        const arg = new SlashCommandNamedArgumentAssignment( );
-        arg.name = 'index';
-        closure.argumentList.push(arg);
-    }
-    if (closure.argumentList.length === 2) {
-        const arg = new SlashCommandNamedArgumentAssignment( );
-        arg.name = 'list';
-        closure.argumentList.push(arg);
-    }
 
-    if (closure.argumentList.length > 0) {
-        const ass = new SlashCommandNamedArgumentAssignment( );
-        ass.name = closure.argumentList[0].name;
-        closure.providedArgumentList[0] = ass;
-    }
-    if (closure.argumentList.length > 1) {
-        const ass = new SlashCommandNamedArgumentAssignment( );
-        ass.name = closure.argumentList[1].name;
-        closure.providedArgumentList[1] = ass;
-    }
-    if (closure.argumentList.length > 2) {
-        const ass = new SlashCommandNamedArgumentAssignment( );
-        ass.name = closure.argumentList[2].name;
-        closure.providedArgumentList[2] = ass;
-    }
+    const closure = closureArgHandler(val, 'item', 'index', 'list');
 
     const iter = list.entries( );
 
@@ -109,7 +75,7 @@ export async function filterHandler(args, val) {
             closure.providedArgumentList[1].value = index.toString( );
         }
 
-        closure.breakController = new SlashCommandBreakController( );
+        closure.breakController = scopeBreaker( );
 
         // eslint-disable-next-line no-await-in-loop
         const result = await closure.execute( );
