@@ -62,6 +62,8 @@ const {
   ARGUMENT_TYPE,
   t
 } = SillyTavern.getContext();
+const { EnumProviders } = STPALib;
+const shorthandDictProv = EnumProviders.shorthandAndTypeEnum("all", "dictionary");
 /* harmony default export */ const enum_cmds = (async () => {
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "dict-entries",
@@ -73,6 +75,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -90,6 +94,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -107,6 +113,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -311,6 +319,9 @@ const {
   SlashCommandNamedArgument,
   ARGUMENT_TYPE
 } = SillyTavern.getContext();
+const { EnumProviders } = STPALib;
+const shorthandDictProv = EnumProviders.shorthandAndTypeEnum("all", "dictionary");
+const shorthandAllProv = EnumProviders.shorthandAndTypeEnum("all", "all");
 /* harmony default export */ const mut_cmds = (async () => {
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "dict-assign",
@@ -322,6 +333,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandArgument.fromProps({
@@ -334,6 +347,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandAllProv,
+        forceEnum: true,
         isRequired: true,
         acceptsMultiple: true
       })
@@ -365,6 +380,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandAllProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -375,6 +392,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -402,6 +421,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -419,6 +440,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -448,6 +471,8 @@ const {
   SlashCommandNamedArgument,
   ARGUMENT_TYPE
 } = SillyTavern.getContext();
+const { EnumProviders } = STPALib;
+const shorthandDictProv = EnumProviders.shorthandAndTypeEnum("all", "dictionary");
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "dict-every",
@@ -460,6 +485,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -487,6 +514,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -525,6 +554,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -552,6 +583,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -569,6 +602,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -807,6 +842,8 @@ const {
   SlashCommandNamedArgument,
   ARGUMENT_TYPE
 } = SillyTavern.getContext();
+const { EnumProviders } = STPALib;
+const shorthandDictProv = EnumProviders.shorthandAndTypeEnum("all", "dictionary");
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "dict-find",
@@ -819,6 +856,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandNamedArgument.fromProps({
@@ -964,6 +1003,10 @@ const {
   SlashCommandNamedArgument,
   ARGUMENT_TYPE
 } = SillyTavern.getContext();
+const { EnumProviders } = STPALib;
+const shorthandListProv = EnumProviders.shorthandAndTypeEnum("all", "list");
+const shorthandDictProv = EnumProviders.shorthandAndTypeEnum("all", "dictionary");
+const shorthandAllProv = EnumProviders.shorthandAndTypeEnum("all", "all");
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "dict-map",
@@ -976,6 +1019,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -1003,6 +1048,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandDictProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandNamedArgument.fromProps({
@@ -1015,7 +1062,9 @@ const {
           ARGUMENT_TYPE.LIST,
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
-        ]
+        ],
+        enumProvider: shorthandAllProv,
+        forceEnum: true
       })
     ],
     unnamedArgumentList: [
@@ -1041,6 +1090,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -1059,6 +1110,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -1413,18 +1466,21 @@ __webpack_async_result__();
 
 __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 /* harmony import */ var _enum_handlers_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(540);
+/* harmony import */ var _utils_help_strings_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(827);
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_enum_handlers_js__WEBPACK_IMPORTED_MODULE_0__]);
 var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 _enum_handlers_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_async_dependencies_result__[0];
+
 
 const {
   SlashCommand,
   SlashCommandParser,
   SlashCommandNamedArgument,
   SlashCommandArgument,
-  ARGUMENT_TYPE,
-  t
+  ARGUMENT_TYPE
 } = SillyTavern.getContext();
+const { EnumProviders } = STPALib;
+const shorthandListProv = EnumProviders.shorthandAndTypeEnum("all", "list");
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "list-entries",
@@ -1436,11 +1492,16 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
     splitUnnamedArgument: false,
-    helpString: t`Enumerates a list as a JSON array of <code>[index, value]</code> pairs. The list can be a variable shorthand (<code>@scope_var</code>, <code>.local_var</code>, <code>$global_var</code>) or a literal JSON array.`,
+    helpString: (0,_utils_help_strings_js__WEBPACK_IMPORTED_MODULE_1__/* .simpleHelp */ .Q)([
+      "Enumerates a list as a JSON array of <code>[index, value]</code> pairs.",
+      "The list can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a JSON array."
+    ]),
     returns: "A tuple of a list's indices and values"
   }));
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
@@ -1453,11 +1514,16 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
     splitUnnamedArgument: false,
-    helpString: t`Enumerates a list as a JSON array of its indices. The list can be a variable shorthand (<code>@scope_var</code>, <code>.local_var</code>, <code>$global_var</code>) or a literal JSON array.`,
+    helpString: (0,_utils_help_strings_js__WEBPACK_IMPORTED_MODULE_1__/* .simpleHelp */ .Q)([
+      "Enumerates a list as a JSON array of its indices.",
+      "The list can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a JSON array."
+    ]),
     returns: "A list of a list's indices"
   }));
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
@@ -1470,11 +1536,16 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
     splitUnnamedArgument: false,
-    helpString: t`Enumerates a list as a JSON array of its values. The list can be a variable shorthand (<code>@scope_var</code>, <code>.local_var</code>, <code>$global_var</code>) or a literal JSON array.`,
+    helpString: (0,_utils_help_strings_js__WEBPACK_IMPORTED_MODULE_1__/* .simpleHelp */ .Q)([
+      "Enumerates a list as a JSON array of its values.",
+      "The list can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a JSON array."
+    ]),
     returns: "A list of a list's values"
   }));
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
@@ -1488,6 +1559,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -1501,31 +1574,45 @@ const {
       })
     ],
     splitUnnamedArgument: false,
-    helpString: (
-      /* html */
-      `
-            <div>
-                ${t`Executes a closure for each item in a list.`}
-                ${t`The list can be a variable shorthand (<code>@name</code>, <code>.name</code>, <code>$name</code>) or a literal JSON array.`}
-                ${t`The closure receives the current item, its index and the full list, in that order. Inside the closure, they are available as <code>{{var::item}}</code>, <code>{{var::index}}</code> and <code>{{var::list}}</code>; the names can be changed via the closure's own argument list (<code>{: it= i= :}</code>).`}
-                ${t`The closure's return value is ignored. Use <code>/break</code> to stop the iteration early.`}
-                ${t`Returns the previous pipe value.`}
-            </div>
-            <div>
-                <strong>${t`Example:`}</strong>
-                <ul>
-                    <li>
-                        <pre><code class="language-stscript">/list-forEach list=["a","b","c"] {:
+    helpString: (0,_utils_help_strings_js__WEBPACK_IMPORTED_MODULE_1__/* .complexHelp */ .q)(
+      [
+        [
+          "Executes a closure for each item in a list.",
+          "The list can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a JSON array."
+        ],
+        [
+          "The closure receives the current item, its index and the full list, in that order.",
+          "Inside the closure, they are available as !%{{var::item}}/%, !%{{var::index}}/% and !%{{var::list}}/%;",
+          "the names can be changed via the closure's own argument list (!%{: it= i= :}/%)."
+        ],
+        "The closure's return value is ignored. Use !%/break/% to stop the iteration early."
+      ],
+      [
+        [
+          `
+/list-forEach list=["a","b","c"] {:
     /echo {{var::index}}: {{var::item}} |
     /echo {{var::list}} |
-:}</code></pre>
-                        ${t`Echoes each item of the "my_list" chat variable with its index.`}
-                    </li>
-                </ul>
-            </div>
-        `
+:}|
+                    `.trim(),
+          "Echos the current item and it's index along with the list the command is iterating over."
+        ],
+        [
+          `
+/let num_list [1,2,3] |
+/let new_list [] |
+
+/list-forEach list=@num_list {:
+    /list-push @new_list {{var::item}} |
+:}|
+
+/echo {{var::new_list}} |
+                    `.trim(),
+          'Pushes each value from "num_list" to "new_list", then echos the new list.'
+        ]
+      ]
     ),
-    returns: "The previous pipe value"
+    returns: "void"
   }));
 });
 __webpack_require__.dn(__WEBPACK_DEFAULT_EXPORT__);
@@ -1665,9 +1752,11 @@ __webpack_async_result__();
 
 __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 /* harmony import */ var _filter_handlers_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(273);
+/* harmony import */ var _utils_help_strings_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(827);
 var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_filter_handlers_js__WEBPACK_IMPORTED_MODULE_0__]);
 var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 _filter_handlers_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_async_dependencies_result__[0];
+
 
 const {
   SlashCommand,
@@ -1676,6 +1765,8 @@ const {
   SlashCommandArgument,
   ARGUMENT_TYPE
 } = SillyTavern.getContext();
+const { EnumProviders } = STPALib;
+const shorthandListProv = EnumProviders.shorthandAndTypeEnum("all", "list");
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "list-filter",
@@ -1688,6 +1779,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -1701,7 +1794,31 @@ const {
       })
     ],
     splitUnnamedArgument: false,
-    helpString: "",
+    helpString: (0,_utils_help_strings_js__WEBPACK_IMPORTED_MODULE_1__/* .complexHelp */ .q)(
+      [
+        [
+          "Filters a list down to the items for which a closure returns a truthy value.",
+          "The list can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a JSON array."
+        ],
+        [
+          "The closure receives the current item, its index and the full list, in that order.",
+          "Inside the closure, they are available as !%{{var::item}}/%, !%{{var::index}}/% and !%{{var::list}}/%;",
+          "the names can be changed via the closure's own argument list (!%{: it= i= :}/%)."
+        ],
+        "The closure's return value is interpreted as a boolean: items for which it returns a truthy value (!%true%/, !%on%/) are kept, the rest are removed.",
+        "Use !%/break/% inside the closure to stop the filtering early; the previous pipe value is returned instead of the filtered list."
+      ],
+      [
+        [
+          `
+/list-filter list=["apple","banana","cherry"] {:
+    /list-includes ["apple","cherry"] includes={{var::item}}
+:}
+                    `.trim(),
+          'Keeps only the items that are also present in the "apple"/"cherry" list.'
+        ]
+      ]
+    ),
     returns: "The filtered list"
   }));
 });
@@ -2174,6 +2291,10 @@ const {
   SlashCommandNamedArgument,
   ARGUMENT_TYPE
 } = SillyTavern.getContext();
+const { EnumProviders } = STPALib;
+const numProv = EnumProviders.typeEnum("number");
+const shorthandListProv = EnumProviders.shorthandAndTypeEnum("all", "list");
+const shorthandAllProv = EnumProviders.shorthandAndTypeEnum("all", "all");
 /* harmony default export */ const mut_cmds = (async () => {
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "list-push",
@@ -2194,6 +2315,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandArgument.fromProps({
@@ -2206,6 +2329,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandAllProv,
+        forceEnum: true,
         isRequired: true,
         acceptsMultiple: true
       })
@@ -2223,7 +2348,9 @@ const {
         description: "The number of values to pop.",
         typeList: [
           ARGUMENT_TYPE.NUMBER
-        ]
+        ],
+        enumProvider: numProv,
+        forceEnum: true
       })
     ],
     unnamedArgumentList: [
@@ -2233,6 +2360,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -2258,6 +2387,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandArgument.fromProps({
@@ -2270,6 +2401,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandAllProv,
+        forceEnum: true,
         isRequired: true,
         acceptsMultiple: true
       })
@@ -2287,7 +2420,9 @@ const {
         description: "The number of values to shift.",
         typeList: [
           ARGUMENT_TYPE.NUMBER
-        ]
+        ],
+        enumProvider: numProv,
+        forceEnum: true
       })
     ],
     unnamedArgumentList: [
@@ -2297,6 +2432,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -2311,9 +2448,10 @@ const {
         name: "start",
         description: "The index to start splicing at.",
         typeList: [
-          ARGUMENT_TYPE.NUMBER,
-          "variable shorthand"
+          ARGUMENT_TYPE.NUMBER
         ],
+        enumProvider: numProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandNamedArgument.fromProps({
@@ -2321,7 +2459,9 @@ const {
         description: "The number of values to remove.",
         typeList: [
           ARGUMENT_TYPE.NUMBER
-        ]
+        ],
+        enumProvider: numProv,
+        forceEnum: true
       }),
       SlashCommandNamedArgument.fromProps({
         name: "getDel",
@@ -2338,6 +2478,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandArgument.fromProps({
@@ -2350,6 +2492,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandAllProv,
+        forceEnum: true,
         acceptsMultiple: true
       })
     ],
@@ -2365,26 +2509,29 @@ const {
         name: "target",
         description: "The index to copy to.",
         typeList: [
-          ARGUMENT_TYPE.NUMBER,
-          "variable shorthand"
+          ARGUMENT_TYPE.NUMBER
         ],
+        enumProvider: numProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandNamedArgument.fromProps({
         name: "start",
         description: "The index to start copying from.",
         typeList: [
-          ARGUMENT_TYPE.NUMBER,
-          "variable shorthand"
-        ]
+          ARGUMENT_TYPE.NUMBER
+        ],
+        enumProvider: numProv,
+        forceEnum: true
       }),
       SlashCommandNamedArgument.fromProps({
         name: "end",
         description: "The index to end copying at.",
         typeList: [
-          ARGUMENT_TYPE.NUMBER,
-          "variable shorthand"
-        ]
+          ARGUMENT_TYPE.NUMBER
+        ],
+        enumProvider: numProv,
+        forceEnum: true
       })
     ],
     unnamedArgumentList: [
@@ -2394,11 +2541,13 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
     helpString: "",
-    returns: "The mutated list"
+    returns: "The new list"
   }));
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "list-fill",
@@ -2415,23 +2564,27 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandAllProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandNamedArgument.fromProps({
         name: "start",
         description: "The index to start filling at.",
         typeList: [
-          ARGUMENT_TYPE.NUMBER,
-          "variable shorthand"
-        ]
+          ARGUMENT_TYPE.NUMBER
+        ],
+        enumProvider: numProv,
+        forceEnum: true
       }),
       SlashCommandNamedArgument.fromProps({
         name: "end",
         description: "The index to end filling at.",
         typeList: [
-          ARGUMENT_TYPE.NUMBER,
-          "variable shorthand"
-        ]
+          ARGUMENT_TYPE.NUMBER
+        ],
+        enumProvider: numProv,
+        forceEnum: true
       })
     ],
     unnamedArgumentList: [
@@ -2441,11 +2594,13 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
     helpString: "",
-    returns: "The mutated list"
+    returns: "The filled list"
   }));
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "list-reverse",
@@ -2457,6 +2612,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -2485,6 +2642,8 @@ const {
   SlashCommandNamedArgument,
   ARGUMENT_TYPE
 } = SillyTavern.getContext();
+const { EnumProviders } = STPALib;
+const shorthandListProv = EnumProviders.shorthandAndTypeEnum("all", "list");
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "list-includes",
@@ -2508,6 +2667,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -2525,6 +2686,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -2543,6 +2706,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -2570,6 +2735,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -2798,6 +2965,9 @@ const {
   SlashCommandNamedArgument,
   ARGUMENT_TYPE
 } = SillyTavern.getContext();
+const { EnumProviders } = STPALib;
+const numProv = EnumProviders.typeEnum("number");
+const shorthandListProv = EnumProviders.shorthandAndTypeEnum("all", "list");
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "list-at",
@@ -2809,6 +2979,8 @@ const {
         typeList: [
           ARGUMENT_TYPE.NUMBER
         ],
+        enumProvider: numProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -2819,6 +2991,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -2855,6 +3029,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -2873,6 +3049,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandNamedArgument.fromProps({
@@ -2907,6 +3085,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandNamedArgument.fromProps({
@@ -3178,6 +3358,10 @@ const {
   SlashCommandArgument,
   ARGUMENT_TYPE
 } = SillyTavern.getContext();
+const { EnumProviders } = STPALib;
+const numProv = EnumProviders.typeEnum("number");
+const shorthandListProv = EnumProviders.shorthandAndTypeEnum("all", "list");
+const shorthandAllProv = EnumProviders.shorthandAndTypeEnum("all", "all");
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "list-map",
@@ -3190,6 +3374,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -3215,7 +3401,9 @@ const {
         description: "The maximum depth to flatten to",
         typeList: [
           ARGUMENT_TYPE.NUMBER
-        ]
+        ],
+        enumProvider: numProv,
+        forceEnum: true
       })
     ],
     unnamedArgumentList: [
@@ -3225,6 +3413,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -3243,6 +3433,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -3270,6 +3462,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandNamedArgument.fromProps({
@@ -3282,7 +3476,9 @@ const {
           ARGUMENT_TYPE.LIST,
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
-        ]
+        ],
+        enumProvider: shorthandAllProv,
+        forceEnum: true
       })
     ],
     unnamedArgumentList: [
@@ -3309,6 +3505,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandNamedArgument.fromProps({
@@ -3321,7 +3519,9 @@ const {
           ARGUMENT_TYPE.LIST,
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
-        ]
+        ],
+        enumProvider: shorthandAllProv,
+        forceEnum: true
       })
     ],
     unnamedArgumentList: [
@@ -3356,6 +3556,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -3371,17 +3573,19 @@ const {
         name: "start",
         description: "The index to start slicing at",
         typeList: [
-          ARGUMENT_TYPE.NUMBER,
-          "variable shorthand"
-        ]
+          ARGUMENT_TYPE.NUMBER
+        ],
+        enumProvider: numProv,
+        forceEnum: true
       }),
       SlashCommandNamedArgument.fromProps({
         name: "end",
         description: "The index to end slicing at",
         typeList: [
-          ARGUMENT_TYPE.NUMBER,
-          "variable shorthand"
-        ]
+          ARGUMENT_TYPE.NUMBER
+        ],
+        enumProvider: numProv,
+        forceEnum: true
       })
     ],
     unnamedArgumentList: [
@@ -3391,6 +3595,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -3408,6 +3614,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -3423,9 +3631,10 @@ const {
         name: "start",
         description: "The index to start splicing at",
         typeList: [
-          ARGUMENT_TYPE.NUMBER,
-          "variable shorthand"
+          ARGUMENT_TYPE.NUMBER
         ],
+        enumProvider: numProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandNamedArgument.fromProps({
@@ -3433,7 +3642,9 @@ const {
         description: "The number of values to remove",
         typeList: [
           ARGUMENT_TYPE.NUMBER
-        ]
+        ],
+        enumProvider: numProv,
+        forceEnum: true
       })
     ],
     unnamedArgumentList: [
@@ -3443,6 +3654,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandArgument.fromProps({
@@ -3455,6 +3668,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandAllProv,
+        forceEnum: true,
         acceptsMultiple: true
       })
     ],
@@ -3470,9 +3685,10 @@ const {
         name: "index",
         description: "The index of the element to replace",
         typeList: [
-          ARGUMENT_TYPE.NUMBER,
-          "variable shorthand"
+          ARGUMENT_TYPE.NUMBER
         ],
+        enumProvider: numProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandNamedArgument.fromProps({
@@ -3486,6 +3702,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandAllProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -3496,6 +3714,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       })
     ],
@@ -3517,6 +3737,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandAllProv,
+        forceEnum: true,
         isRequired: true,
         acceptsMultiple: true
       })
@@ -3535,6 +3757,8 @@ const {
           ARGUMENT_TYPE.LIST,
           "variable shorthand"
         ],
+        enumProvider: shorthandListProv,
+        forceEnum: true,
         isRequired: true
       }),
       SlashCommandArgument.fromProps({
@@ -3547,6 +3771,8 @@ const {
           ARGUMENT_TYPE.DICTIONARY,
           "variable shorthand"
         ],
+        enumProvider: shorthandAllProv,
+        forceEnum: true,
         acceptsMultiple: true
       })
     ],
@@ -4185,6 +4411,55 @@ _core_index_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_async_dependencies_resul
 
 __webpack_async_result__();
 } catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
+/***/ 827
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Q: () => (/* binding */ simpleHelp),
+/* harmony export */   q: () => (/* binding */ complexHelp)
+/* harmony export */ });
+function simpleHelp(str) {
+  let help_string = "<p>";
+  if (Array.isArray(str)) {
+    help_string += str.join("\n").replaceAll(/!%/g, "<code>").replaceAll(/\/%/g, "</code>");
+  } else {
+    help_string += str.replaceAll(/!%/g, "<code>").replaceAll(/\/%/g, "</code>");
+  }
+  help_string += "</p>";
+  return help_string;
+}
+function complexHelp(description, examples) {
+  let help_desc = "<div>";
+  for (const text of description) {
+    if (Array.isArray(text)) {
+      help_desc += /* html */
+      `<p>${text.join("\n")}</p>`.replaceAll(/!%/g, "<code>").replaceAll(/\/%/g, "</code>");
+    } else {
+      help_desc += /* html */
+      `<p>${text}</p>`.replaceAll(/!%/g, "<code>").replaceAll(/\/%/g, "</code>");
+    }
+  }
+  help_desc += "</div>";
+  let help_ex = "<div><strong>Example:</strong><ul>";
+  for (const texts of examples) {
+    const script_sec = (
+      /* html */
+      `<pre><code class="language-stscript">${texts[0]}</code></pre>`
+    );
+    const desc_sec = (
+      /* html */
+      `<span>${texts[1]}</span>`.replaceAll(/!%/g, "<code>").replaceAll(/\/%/g, "</code>")
+    );
+    help_ex += /* html */
+    `<li>${script_sec}${desc_sec}</li>`;
+  }
+  help_ex += "</ul></div>";
+  return help_desc + help_ex;
+}
+
 
 /***/ },
 
