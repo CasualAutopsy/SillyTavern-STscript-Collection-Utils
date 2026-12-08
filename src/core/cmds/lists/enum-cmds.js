@@ -11,14 +11,23 @@ import {
     valuesHandler,
 } from './enum-handlers.js';
 
+import {
+    simpleHelp,
+    complexHelp,
+} from '../../../utils/help-strings.js';
+
 const {
     SlashCommand,
     SlashCommandParser,
     SlashCommandNamedArgument,
     SlashCommandArgument,
     ARGUMENT_TYPE,
-    t,
 } = SillyTavern.getContext( );
+
+const { EnumProviders } = STPALib;
+
+
+const shorthandEnum = EnumProviders.shorthandEnum('all');
 
 export default async ( ) => {
 
@@ -32,11 +41,15 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
         ],
         splitUnnamedArgument: false,
-        helpString: t`Enumerates a list as a JSON array of <code>[index, value]</code> pairs. The list can be a variable shorthand (<code>@scope_var</code>, <code>.local_var</code>, <code>$global_var</code>) or a literal JSON array.`,
+        helpString: simpleHelp([
+            'Enumerates a list as a JSON array of <code>[index, value]</code> pairs.',
+            'The list can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a JSON array.',
+        ]),
         returns: 'A tuple of a list\'s indices and values',
     }));
 
@@ -50,11 +63,15 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
         ],
         splitUnnamedArgument: false,
-        helpString: t`Enumerates a list as a JSON array of its indices. The list can be a variable shorthand (<code>@scope_var</code>, <code>.local_var</code>, <code>$global_var</code>) or a literal JSON array.`,
+        helpString: simpleHelp([
+            'Enumerates a list as a JSON array of its indices.',
+            'The list can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a JSON array.',
+        ]),
         returns: 'A list of a list\'s indices',
     }));
 
@@ -68,11 +85,15 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
         ],
         splitUnnamedArgument: false,
-        helpString: t`Enumerates a list as a JSON array of its values. The list can be a variable shorthand (<code>@scope_var</code>, <code>.local_var</code>, <code>$global_var</code>) or a literal JSON array.`,
+        helpString: simpleHelp([
+            'Enumerates a list as a JSON array of its values.',
+            'The list can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a JSON array.',
+        ]),
         returns: 'A list of a list\'s values',
     }));
 
@@ -87,6 +108,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
         ],
@@ -100,28 +122,32 @@ export default async ( ) => {
             }),
         ],
         splitUnnamedArgument: false,
-        helpString: /* html */`
-            <div>
-                ${t`Executes a closure for each item in a list.`}
-                ${t`The list can be a variable shorthand (<code>@name</code>, <code>.name</code>, <code>$name</code>) or a literal JSON array.`}
-                ${t`The closure receives the current item, its index and the full list, in that order. Inside the closure, they are available as <code>{{var::item}}</code>, <code>{{var::index}}</code> and <code>{{var::list}}</code>; the names can be changed via the closure's own argument list (<code>{: it= i= :}</code>).`}
-                ${t`The closure's return value is ignored. Use <code>/break</code> to stop the iteration early.`}
-                ${t`Returns the previous pipe value.`}
-            </div>
-            <div>
-                <strong>${t`Example:`}</strong>
-                <ul>
-                    <li>
-                        <pre><code class="language-stscript">/list-forEach list=["a","b","c"] {:
+        helpString: complexHelp(
+            [
+                [
+                    'Executes a closure for each item in a list.',
+                    'The list can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a JSON array.',
+                ],
+                [
+                    'The closure receives the current item, its index and the full list, in that order.',
+                    'Inside the closure, they are available as !%{{var::item}}/%, !%{{var::index}}/% and !%{{var::list}}/%;',
+                    'the names can be changed via the closure\'s own argument list (!%{: it= i= :}/%).',
+                ],
+                'The closure\'s return value is ignored. Use !%/break/% to stop the iteration early.',
+            ],
+            [
+                [
+                    `
+/list-forEach list=["a","b","c"] {:
     /echo {{var::index}}: {{var::item}} |
     /echo {{var::list}} |
-:}</code></pre>
-                        ${t`Echoes each item of the "my_list" chat variable with its index.`}
-                    </li>
-                </ul>
-            </div>
-        `,
-        returns: 'The previous pipe value',
+:} |
+                    `.trim( ),
+                    'Echoes each item of the "my_list" chat variable with its index.',
+                ],
+            ],
+        ),
+        returns: 'void',
     }));
 
 };
