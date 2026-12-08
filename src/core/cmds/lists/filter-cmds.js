@@ -8,6 +8,10 @@ import {
     filterHandler,
 } from './filter-handlers.js';
 
+import {
+    complexHelp,
+} from '../../../utils/help-strings.js';
+
 const {
     SlashCommand,
     SlashCommandParser,
@@ -15,6 +19,11 @@ const {
     SlashCommandArgument,
     ARGUMENT_TYPE,
 } = SillyTavern.getContext( );
+
+const { EnumProviders } = STPALib;
+
+
+const shorthandEnum = EnumProviders.shorthandEnum('all');
 
 export default async ( ) => {
 
@@ -29,6 +38,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
         ],
@@ -42,7 +52,31 @@ export default async ( ) => {
             }),
         ],
         splitUnnamedArgument: false,
-        helpString: '',
+        helpString: complexHelp(
+            [
+                [
+                    'Filters a list down to the items for which a closure returns a truthy value.',
+                    'The list can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a JSON array.',
+                ],
+                [
+                    'The closure receives the current item, its index and the full list, in that order.',
+                    'Inside the closure, they are available as !%{{var::item}}/%, !%{{var::index}}/% and !%{{var::list}}/%;',
+                    'the names can be changed via the closure\'s own argument list (!%{: it= i= :}/%).',
+                ],
+                'The closure\'s return value is interpreted as a boolean: items for which it returns a truthy value (!%true%/, !%on%/) are kept, the rest are removed.',
+                'Use !%/break/% inside the closure to stop the filtering early; the previous pipe value is returned instead of the filtered list.',
+            ],
+            [
+                [
+                    `
+/list-filter list=["apple","banana","cherry"] {:
+    /list-includes ["apple","cherry"] includes={{var::item}}
+:}
+                    `.trim( ),
+                    'Keeps only the items that are also present in the "apple"/"cherry" list.',
+                ],
+            ],
+        ),
         returns: 'The filtered list',
     }));
 

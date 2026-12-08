@@ -19,6 +19,11 @@ const {
     ARGUMENT_TYPE,
 } = SillyTavern.getContext( );
 
+const { EnumProviders } = STPALib;
+
+
+const shorthandEnum = EnumProviders.shorthandEnum('all');
+
 export default async ( ) => {
 
     SlashCommandParser.addCommandObject(SlashCommand.fromProps({
@@ -43,6 +48,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
         ],
@@ -61,6 +67,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
         ],
@@ -80,6 +87,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
         ],
@@ -108,6 +116,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
         ],

@@ -23,6 +23,11 @@ const {
     ARGUMENT_TYPE,
 } = SillyTavern.getContext( );
 
+const { EnumProviders } = STPALib;
+
+
+const shorthandEnum = EnumProviders.shorthandEnum('all');
+
 export default async ( ) => {
 
     SlashCommandParser.addCommandObject(SlashCommand.fromProps({
@@ -44,6 +49,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
             SlashCommandArgument.fromProps({
@@ -56,6 +62,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
                 acceptsMultiple: true,
             }),
@@ -85,6 +92,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
         ],
@@ -112,6 +120,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
             SlashCommandArgument.fromProps({
@@ -124,6 +133,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
                 acceptsMultiple: true,
             }),
@@ -153,6 +163,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
         ],
@@ -172,6 +183,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.NUMBER,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
             SlashCommandNamedArgument.fromProps({
@@ -196,6 +208,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
             SlashCommandArgument.fromProps({
@@ -208,6 +221,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 acceptsMultiple: true,
             }),
         ],
@@ -228,6 +242,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.NUMBER,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
             SlashCommandNamedArgument.fromProps({
@@ -237,6 +252,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.NUMBER,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
             }),
             SlashCommandNamedArgument.fromProps({
                 name: 'end',
@@ -245,6 +261,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.NUMBER,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
             }),
         ],
         unnamedArgumentList: [
@@ -254,6 +271,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
         ],
@@ -277,6 +295,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.DICTIONARY,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
             SlashCommandNamedArgument.fromProps({
@@ -286,6 +305,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.NUMBER,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
             }),
             SlashCommandNamedArgument.fromProps({
                 name: 'end',
@@ -294,6 +314,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.NUMBER,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
             }),
         ],
         unnamedArgumentList: [
@@ -303,6 +324,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
         ],
@@ -321,6 +343,7 @@ export default async ( ) => {
                     ARGUMENT_TYPE.LIST,
                     'variable shorthand',
                 ],
+                enumProvider: shorthandEnum,
                 isRequired: true,
             }),
         ],
