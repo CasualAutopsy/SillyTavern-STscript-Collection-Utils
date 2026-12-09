@@ -1,5 +1,5 @@
 /**
- * @file Closure utilities for driving STscript closures from list commands.
+ * @file Closure utilities for driving STscript closures from list and dict commands.
  */
 
 const {
