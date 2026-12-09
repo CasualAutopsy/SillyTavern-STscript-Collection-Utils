@@ -5,13 +5,9 @@
  */
 
 import { extTagger } from '../../../utils/logging.js';
+import { scopeBreaker, closureArgHandler } from '../../../utils/closures.js';
 
 const { STParse } = STPALib;
-
-const {
-    SlashCommandNamedArgumentAssignment,
-    SlashCommandBreakController,
-} = await getUnstableContext.category('$SlashCommand/Closures');
 
 /**
  * @typedef {import('/scripts/slash-commands/SlashCommand').NamedArguments} NamedArguments
@@ -77,38 +73,7 @@ export async function findHandler(args, val) {
         extTagger('The \'dict\' argument must be a dictionary.'),
     );
 
-    const closure = val;
-    if (closure.argumentList.length === 0) {
-        const arg = new SlashCommandNamedArgumentAssignment( );
-        arg.name = 'value';
-        closure.argumentList.push(arg);
-    }
-    if (closure.argumentList.length === 1) {
-        const arg = new SlashCommandNamedArgumentAssignment( );
-        arg.name = 'key';
-        closure.argumentList.push(arg);
-    }
-    if (closure.argumentList.length === 2) {
-        const arg = new SlashCommandNamedArgumentAssignment( );
-        arg.name = 'dict';
-        closure.argumentList.push(arg);
-    }
-
-    if (closure.argumentList.length > 0) {
-        const ass = new SlashCommandNamedArgumentAssignment( );
-        ass.name = closure.argumentList[0].name;
-        closure.providedArgumentList[0] = ass;
-    }
-    if (closure.argumentList.length > 1) {
-        const ass = new SlashCommandNamedArgumentAssignment( );
-        ass.name = closure.argumentList[1].name;
-        closure.providedArgumentList[1] = ass;
-    }
-    if (closure.argumentList.length > 2) {
-        const ass = new SlashCommandNamedArgumentAssignment( );
-        ass.name = closure.argumentList[2].name;
-        closure.providedArgumentList[2] = ass;
-    }
+    const closure = closureArgHandler(val, 'value', 'key', 'dict');
 
     const iter = find_last
         ? Object.entries(dict).reverse( )
@@ -128,7 +93,7 @@ export async function findHandler(args, val) {
             closure.providedArgumentList[1].value = key;
         }
 
-        closure.breakController = new SlashCommandBreakController( );
+        closure.breakController = scopeBreaker( );
 
         // eslint-disable-next-line no-await-in-loop
         const result = await closure.execute( );
