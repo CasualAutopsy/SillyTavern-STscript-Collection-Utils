@@ -22,6 +22,7 @@ const {
 
 const { EnumProviders } = STPALib;
 
+const indexProv = EnumProviders.typeEnum('number', 'string', 'list');
 
 const shorthandCollProv = EnumProviders.shorthandAndTypeEnum('all', 'list', 'dictionary');
 
@@ -40,6 +41,8 @@ export default async ( ) => {
                     ARGUMENT_TYPE.STRING,
                     ARGUMENT_TYPE.LIST,
                 ],
+                enumProvider: indexProv,
+                forceEnum: true,
                 isRequired: true,
             }),
         ],
