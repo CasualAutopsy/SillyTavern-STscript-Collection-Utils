@@ -1,2 +1,18 @@
 tools:
   approvalMode: write
+  approval:
+    ask: allow
+    todo: allow
+    read: allow
+    glob: allow
+    grep: allow
+    wait: allow
+    lsp: allow
+    bash: prompt
+    write: prompt
+    edit: prompt
+    ast_edit: prompt
+    task: prompt
+    web_search: prompt
+    debug: prompt
+    eval: prompt
