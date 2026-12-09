@@ -2,13 +2,13 @@
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
-/***/ 181
+/***/ 625
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
-  A: () => (/* binding */ colls)
+  A: () => (/* binding */ enum_cmds)
 });
 
 // EXTERNAL MODULE: ./src/utils/logging.js
@@ -153,13 +153,280 @@ const shorthandCollProv = EnumProviders.shorthandAndTypeEnum("all", "list", "dic
 });
 __webpack_require__.dn(enum_cmds);
 
-;// ./src/core/cmds/colls/index.js
 
-/* harmony default export */ const colls = (async () => {
-  enum_cmds();
+/***/ },
+
+/***/ 899
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony import */ var _enum_cmds_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(625);
+/* harmony import */ var _trans_cmds_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(391);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_trans_cmds_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_trans_cmds_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
+  (0,_enum_cmds_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)();
+  (0,_trans_cmds_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)();
 });
-__webpack_require__.dn(colls);
+__webpack_require__.dn(__WEBPACK_DEFAULT_EXPORT__);
 
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
+/***/ 391
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony import */ var _trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(415);
+/* harmony import */ var _utils_help_strings_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(827);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_async_dependencies_result__[0];
+
+
+const {
+  SlashCommand,
+  SlashCommandParser,
+  SlashCommandNamedArgument,
+  SlashCommandArgument,
+  ARGUMENT_TYPE
+} = SillyTavern.getContext();
+const { EnumProviders } = STPALib;
+const shorthandCollProv = EnumProviders.shorthandAndTypeEnum("all", "list", "dictionary");
+const shorthandAllProv = EnumProviders.shorthandAndTypeEnum("all", "all");
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
+  SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+    name: "coll-map",
+    callback: _trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .mapHandler */ .N,
+    namedArgumentList: [
+      SlashCommandNamedArgument.fromProps({
+        name: "coll",
+        description: "The collection to map",
+        typeList: [
+          ARGUMENT_TYPE.LIST,
+          ARGUMENT_TYPE.DICTIONARY,
+          "variable shorthand"
+        ],
+        enumProvider: shorthandCollProv,
+        forceEnum: true,
+        isRequired: true
+      })
+    ],
+    unnamedArgumentList: [
+      SlashCommandArgument.fromProps({
+        description: "The closure to map with",
+        typeList: [
+          ARGUMENT_TYPE.CLOSURE
+        ],
+        isRequired: true
+      })
+    ],
+    splitUnnamedArgument: false,
+    helpString: (0,_utils_help_strings_js__WEBPACK_IMPORTED_MODULE_1__/* .simpleHelp */ .Q)([
+      "Maps a collection \u2014 a list or a dict \u2014 with a closure, always returning a list of the mapped items.",
+      "The closure receives the current item, its index or key, and the full collection, in that order; the names can be changed via the closure's own argument list.",
+      "The collection can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a literal JSON array or object."
+    ]),
+    returns: "The mapped list"
+  }));
+  SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+    name: "coll-reduce",
+    callback: _trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .reduceHandler */ .H,
+    namedArgumentList: [
+      SlashCommandNamedArgument.fromProps({
+        name: "coll",
+        description: "The collection to reduce",
+        typeList: [
+          ARGUMENT_TYPE.LIST,
+          ARGUMENT_TYPE.DICTIONARY,
+          "variable shorthand"
+        ],
+        enumProvider: shorthandCollProv,
+        forceEnum: true,
+        isRequired: true
+      }),
+      SlashCommandNamedArgument.fromProps({
+        name: "initial",
+        description: "The initial value of the accumulator",
+        typeList: [
+          ARGUMENT_TYPE.STRING,
+          ARGUMENT_TYPE.NUMBER,
+          ARGUMENT_TYPE.BOOLEAN,
+          ARGUMENT_TYPE.LIST,
+          ARGUMENT_TYPE.DICTIONARY,
+          "variable shorthand"
+        ],
+        enumProvider: shorthandAllProv,
+        forceEnum: true
+      })
+    ],
+    unnamedArgumentList: [
+      SlashCommandArgument.fromProps({
+        description: "The closure to reduce with",
+        typeList: [
+          ARGUMENT_TYPE.CLOSURE
+        ],
+        isRequired: true
+      })
+    ],
+    splitUnnamedArgument: false,
+    helpString: (0,_utils_help_strings_js__WEBPACK_IMPORTED_MODULE_1__/* .simpleHelp */ .Q)([
+      "Reduces a collection \u2014 a list or a dict \u2014 with a closure, returning the accumulated value.",
+      "The closure receives the accumulator, the current item, its index or key, and the full collection, in that order; the names can be changed via the closure's own argument list.",
+      "Without the !%initial/% named argument, the first entry seeds the accumulator; reducing an empty collection without !%initial/% throws.",
+      "The collection can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a literal JSON array or object."
+    ]),
+    returns: "The reduced value"
+  }));
+});
+__webpack_require__.dn(__WEBPACK_DEFAULT_EXPORT__);
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
+/***/ 415
+(__webpack_module__, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   H: () => (/* binding */ reduceHandler),
+/* harmony export */   N: () => (/* binding */ mapHandler)
+/* harmony export */ });
+/* harmony import */ var _utils_logging_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(974);
+/* harmony import */ var _utils_closures_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(801);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
+
+const { STParse } = STPALib;
+async function mapHandler(args, val) {
+  STPALib.STAssert.isString(
+    args.coll,
+    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'coll' argument can not be a closure.")
+  );
+  STPALib.STAssert.isClosure(
+    val,
+    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The unnamed argument must be a closure.")
+  );
+  const coll = STParse.varParse(args.coll, args._scope);
+  if (typeof coll !== "object" || coll === null)
+    throw new TypeError((0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)('The "coll" argument must be a list or a dictionary.'));
+  const closure = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .closureArgHandler */ .m)(val, "value", "key", "coll");
+  let iter;
+  if (Array.isArray(coll)) {
+    iter = coll.entries().toArray();
+  } else {
+    iter = Object.entries(coll);
+  }
+  if (closure.argumentList.length > 2) {
+    closure.providedArgumentList[2].value = JSON.stringify(coll);
+  }
+  let closure_break = false;
+  const mapped_list = [];
+  for (const [key, value] of iter) {
+    if (closure.argumentList.length > 0) {
+      closure.providedArgumentList[0].value = typeof value === "string" ? value : JSON.stringify(value);
+    }
+    if (closure.argumentList.length > 1) {
+      closure.providedArgumentList[1].value = typeof key === "string" ? key : key.toString();
+    }
+    closure.breakController = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .scopeBreaker */ .T)();
+    const result = await closure.execute();
+    if (result.isAborted) break;
+    if (result.isBreak) {
+      closure_break = true;
+      break;
+    }
+    const mapped_item = STParse.parse(result.pipe);
+    mapped_list.push(mapped_item);
+  }
+  if (closure_break) {
+    return args._scope.pipe;
+  }
+  return JSON.stringify(mapped_list);
+}
+async function reduceHandler(args, val) {
+  STPALib.STAssert.isString(
+    args.coll,
+    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'coll' argument can not be a closure.")
+  );
+  STPALib.STAssert.isClosure(
+    val,
+    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The unnamed argument must be a closure.")
+  );
+  const coll = STParse.varParse(args.coll, args._scope);
+  if (typeof coll !== "object" || coll === null)
+    throw new TypeError((0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)('The "coll" argument must be a list or a dictionary.'));
+  let iter;
+  if (Array.isArray(coll)) {
+    iter = coll.entries().toArray();
+  } else {
+    iter = Object.entries(coll);
+  }
+  let acc;
+  let start_index = 0;
+  if (args.initial !== void 0) {
+    STPALib.STAssert.isString(
+      args.initial,
+      (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'initial' argument can not be a closure.")
+    );
+    acc = STParse.parse(args.initial);
+  } else {
+    if (iter.length === 0) {
+      throw new Error((0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("Can not reduce an empty list without an initial value."));
+    }
+    acc = iter[0][1];
+    start_index = 1;
+  }
+  const closure = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .closureArgHandler */ .m)(val, "acc", "value", "key", "coll");
+  if (closure.argumentList.length > 3) {
+    closure.providedArgumentList[3].value = JSON.stringify(coll);
+  }
+  let closure_break = false;
+  for (let index = start_index; index < iter.length; index++) {
+    const [entry_key, value] = iter[index];
+    if (closure.argumentList.length > 0) {
+      closure.providedArgumentList[0].value = typeof acc === "string" ? acc : JSON.stringify(acc);
+    }
+    if (closure.argumentList.length > 1) {
+      closure.providedArgumentList[1].value = typeof value === "string" ? value : JSON.stringify(value);
+    }
+    if (closure.argumentList.length > 2) {
+      closure.providedArgumentList[2].value = typeof entry_key === "string" ? entry_key : entry_key.toString();
+    }
+    closure.breakController = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .scopeBreaker */ .T)();
+    const result = await closure.execute();
+    if (result.isAborted) break;
+    if (result.isBreak) {
+      closure_break = true;
+      break;
+    }
+    acc = STParse.parse(result.pipe);
+  }
+  if (closure_break) {
+    return args._scope.pipe;
+  }
+  return typeof acc === "string" ? acc : JSON.stringify(acc);
+}
+
+__webpack_async_result__();
+} catch(e) { __webpack_async_result__(e); } });
 
 /***/ },
 
@@ -1285,11 +1552,11 @@ __webpack_async_result__();
 (__webpack_module__, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
-/* harmony import */ var _colls_index_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(181);
+/* harmony import */ var _colls_index_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(899);
 /* harmony import */ var _dicts_index_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(933);
 /* harmony import */ var _lists_index_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(309);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_dicts_index_js__WEBPACK_IMPORTED_MODULE_1__, _lists_index_js__WEBPACK_IMPORTED_MODULE_2__]);
-([_dicts_index_js__WEBPACK_IMPORTED_MODULE_1__, _lists_index_js__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_colls_index_js__WEBPACK_IMPORTED_MODULE_0__, _dicts_index_js__WEBPACK_IMPORTED_MODULE_1__, _lists_index_js__WEBPACK_IMPORTED_MODULE_2__]);
+([_colls_index_js__WEBPACK_IMPORTED_MODULE_0__, _dicts_index_js__WEBPACK_IMPORTED_MODULE_1__, _lists_index_js__WEBPACK_IMPORTED_MODULE_2__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
 
 
 

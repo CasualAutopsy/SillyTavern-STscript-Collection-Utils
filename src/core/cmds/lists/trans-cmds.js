@@ -9,9 +9,7 @@ import {
     flatHandler,
     flatMapHandler,
     joinHandler,
-    mapHandler,
     ofHandler,
-    reduceHandler,
     reduceRightHandler,
     sliceHandler,
     toReversedHandler,
@@ -36,36 +34,6 @@ const shorthandListProv = EnumProviders.shorthandAndTypeEnum('all', 'list');
 const shorthandAllProv = EnumProviders.shorthandAndTypeEnum('all', 'all');
 
 export default async ( ) => {
-
-    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
-        name: 'list-map',
-        callback: mapHandler,
-        namedArgumentList: [
-            SlashCommandNamedArgument.fromProps({
-                name: 'list',
-                description: 'The list to map',
-                typeList: [
-                    ARGUMENT_TYPE.LIST,
-                    'variable shorthand',
-                ],
-                enumProvider: shorthandListProv,
-                forceEnum: true,
-                isRequired: true,
-            }),
-        ],
-        unnamedArgumentList: [
-            SlashCommandArgument.fromProps({
-                description: 'The closure to map with',
-                typeList: [
-                    ARGUMENT_TYPE.CLOSURE,
-                ],
-                isRequired: true,
-            }),
-        ],
-        splitUnnamedArgument: false,
-        helpString: '',
-        returns: 'The mapped list',
-    }));
 
     SlashCommandParser.addCommandObject(SlashCommand.fromProps({
         name: 'list-flat',
@@ -126,50 +94,6 @@ export default async ( ) => {
         splitUnnamedArgument: false,
         helpString: '',
         returns: 'The flattened mapped list',
-    }));
-
-    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
-        name: 'list-reduce',
-        callback: reduceHandler,
-        namedArgumentList: [
-            SlashCommandNamedArgument.fromProps({
-                name: 'list',
-                description: 'The list to reduce',
-                typeList: [
-                    ARGUMENT_TYPE.LIST,
-                    'variable shorthand',
-                ],
-                enumProvider: shorthandListProv,
-                forceEnum: true,
-                isRequired: true,
-            }),
-            SlashCommandNamedArgument.fromProps({
-                name: 'initial',
-                description: 'The initial value of the accumulator',
-                typeList: [
-                    ARGUMENT_TYPE.STRING,
-                    ARGUMENT_TYPE.NUMBER,
-                    ARGUMENT_TYPE.BOOLEAN,
-                    ARGUMENT_TYPE.LIST,
-                    ARGUMENT_TYPE.DICTIONARY,
-                    'variable shorthand',
-                ],
-                enumProvider: shorthandAllProv,
-                forceEnum: true,
-            }),
-        ],
-        unnamedArgumentList: [
-            SlashCommandArgument.fromProps({
-                description: 'The closure to reduce with',
-                typeList: [
-                    ARGUMENT_TYPE.CLOSURE,
-                ],
-                isRequired: true,
-            }),
-        ],
-        splitUnnamedArgument: false,
-        helpString: '',
-        returns: 'The reduced value',
     }));
 
     SlashCommandParser.addCommandObject(SlashCommand.fromProps({

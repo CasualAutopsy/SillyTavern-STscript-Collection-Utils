@@ -5,8 +5,6 @@
  */
 
 import {
-    mapHandler,
-    reduceHandler,
     fromEntriesHandler,
     groupByHandler,
 } from './trans-handlers.js';
@@ -23,84 +21,8 @@ const { EnumProviders } = STPALib;
 
 
 const shorthandListProv = EnumProviders.shorthandAndTypeEnum('all', 'list');
-const shorthandDictProv = EnumProviders.shorthandAndTypeEnum('all', 'dictionary');
-const shorthandAllProv = EnumProviders.shorthandAndTypeEnum('all', 'all');
 
 export default async ( ) => {
-
-    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
-        name: 'dict-map',
-        callback: mapHandler,
-        namedArgumentList: [
-            SlashCommandNamedArgument.fromProps({
-                name: 'dict',
-                description: 'The dict to map',
-                typeList: [
-                    ARGUMENT_TYPE.DICTIONARY,
-                    'variable shorthand',
-                ],
-                enumProvider: shorthandDictProv,
-                forceEnum: true,
-                isRequired: true,
-            }),
-        ],
-        unnamedArgumentList: [
-            SlashCommandArgument.fromProps({
-                description: 'The closure to map with',
-                typeList: [
-                    ARGUMENT_TYPE.CLOSURE,
-                ],
-                isRequired: true,
-            }),
-        ],
-        splitUnnamedArgument: false,
-        helpString: '',
-        returns: 'The mapped list',
-    }));
-
-    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
-        name: 'dict-reduce',
-        callback: reduceHandler,
-        namedArgumentList: [
-            SlashCommandNamedArgument.fromProps({
-                name: 'dict',
-                description: 'The dict to reduce',
-                typeList: [
-                    ARGUMENT_TYPE.DICTIONARY,
-                    'variable shorthand',
-                ],
-                enumProvider: shorthandDictProv,
-                forceEnum: true,
-                isRequired: true,
-            }),
-            SlashCommandNamedArgument.fromProps({
-                name: 'initial',
-                description: 'The initial value of the accumulator',
-                typeList: [
-                    ARGUMENT_TYPE.STRING,
-                    ARGUMENT_TYPE.NUMBER,
-                    ARGUMENT_TYPE.BOOLEAN,
-                    ARGUMENT_TYPE.LIST,
-                    ARGUMENT_TYPE.DICTIONARY,
-                    'variable shorthand',
-                ],
-                enumProvider: shorthandAllProv,
-                forceEnum: true,
-            }),
-        ],
-        unnamedArgumentList: [
-            SlashCommandArgument.fromProps({
-                description: 'The closure to reduce with',
-                typeList: [
-                    ARGUMENT_TYPE.CLOSURE,
-                ],
-                isRequired: true,
-            }),
-        ],
-        splitUnnamedArgument: false,
-        helpString: '',
-        returns: 'The reduced value',
-    }));
 
     SlashCommandParser.addCommandObject(SlashCommand.fromProps({
         name: 'dict-fromEntries',
