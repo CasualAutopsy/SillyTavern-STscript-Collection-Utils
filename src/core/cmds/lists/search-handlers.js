@@ -16,55 +16,6 @@ const { STParse } = STPALib;
 
 
 /**
- * STscript CMD `/list-at` — Gets an item from a list by index.
- *
- * The `index` named argument is resolved from a literal string into an integer.
- *
- * The `val` unnamed argument is resolved from either a
- * variable shorthand or a literal string into a list.
- *
- * The item at the given index is returned as a string.
- *
- * @param {NamedArguments} args - The index argument and the STscript scope.
- * @param {UnnamedArguments} val - The list to get the item from.
- *
- * @returns {Promise<string>} The item at the given index as a string.
- *
- * @throws {TypeError} if `args.index` is a closure.
- * @throws {TypeError} if `val` is a closure.
- * @throws {TypeError} if `val` does not resolve to an array.
- * @throws {Error} if the index is out of bounds.
- */
-export async function atHandler(args, val) {
-    STPALib.STAssert.isString(
-        args.index,
-        extTagger('The \'index\' argument can not be a closure.'),
-    );
-    STPALib.STAssert.isString(
-        val,
-        extTagger('The value can not be a closure.'),
-    );
-
-    const index = STParse.toInteger(args.index);
-    const list = STParse.varParse(val, args._scope);
-    STPALib.STAssert.isArray(
-        list,
-        extTagger('The value must be an array.'),
-    );
-
-
-    if (index >= list.length) {
-        throw new Error(extTagger('Index is out of bounds.'));
-    }
-
-    const item = list.at(index);
-
-    return typeof item === 'string'
-        ? item
-        : JSON.stringify(item);
-}
-
-/**
  * STscript CMD `/list-indexOf` — Gets the index of an item in a list.
  *
  * The `search` named argument is resolved from a literal string into a value to search for.
