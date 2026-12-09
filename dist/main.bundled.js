@@ -667,12 +667,13 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony export */   uQ: () => (/* binding */ includesHandler)
 /* harmony export */ });
 /* harmony import */ var _utils_logging_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(974);
+/* harmony import */ var _utils_closures_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(801);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
 
 const { STParse } = STPALib;
-const {
-  SlashCommandNamedArgumentAssignment,
-  SlashCommandBreakController
-} = await getUnstableContext.category("$SlashCommand/Closures");
 async function everyHandler(args, val) {
   STPALib.STAssert.isString(
     args.dict,
@@ -687,37 +688,7 @@ async function everyHandler(args, val) {
     dict,
     (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'dict' argument must be a dictionary.")
   );
-  const closure = val;
-  if (closure.argumentList.length === 0) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "value";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length === 1) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "key";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length === 2) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "dict";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length > 0) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[0].name;
-    closure.providedArgumentList[0] = ass;
-  }
-  if (closure.argumentList.length > 1) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[1].name;
-    closure.providedArgumentList[1] = ass;
-  }
-  if (closure.argumentList.length > 2) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[2].name;
-    closure.providedArgumentList[2] = ass;
-  }
+  const closure = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .closureArgHandler */ .m)(val, "value", "key", "dict");
   const iter = Object.entries(dict);
   if (closure.argumentList.length > 2) {
     closure.providedArgumentList[2].value = JSON.stringify(dict);
@@ -730,7 +701,7 @@ async function everyHandler(args, val) {
     if (closure.argumentList.length > 1) {
       closure.providedArgumentList[1].value = key;
     }
-    closure.breakController = new SlashCommandBreakController();
+    closure.breakController = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .scopeBreaker */ .T)();
     const result = await closure.execute();
     if (result.isAborted || result.isBreak) return args._scope.pipe;
     const value_passed = STParse.toBoolean(result.pipe);
@@ -755,37 +726,7 @@ async function someHandler(args, val) {
     dict,
     (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'dict' argument must be a dictionary.")
   );
-  const closure = val;
-  if (closure.argumentList.length === 0) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "value";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length === 1) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "key";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length === 2) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "dict";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length > 0) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[0].name;
-    closure.providedArgumentList[0] = ass;
-  }
-  if (closure.argumentList.length > 1) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[1].name;
-    closure.providedArgumentList[1] = ass;
-  }
-  if (closure.argumentList.length > 2) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[2].name;
-    closure.providedArgumentList[2] = ass;
-  }
+  const closure = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .closureArgHandler */ .m)(val, "value", "key", "dict");
   const iter = Object.entries(dict);
   if (closure.argumentList.length > 2) {
     closure.providedArgumentList[2].value = JSON.stringify(dict);
@@ -798,7 +739,7 @@ async function someHandler(args, val) {
     if (closure.argumentList.length > 1) {
       closure.providedArgumentList[1].value = key;
     }
-    closure.breakController = new SlashCommandBreakController();
+    closure.breakController = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .scopeBreaker */ .T)();
     const result = await closure.execute();
     if (result.isAborted || result.isBreak) return args._scope.pipe;
     const value_passed = STParse.toBoolean(result.pipe);
@@ -854,7 +795,7 @@ async function isDictHandler(scope, val) {
 }
 
 __webpack_async_result__();
-} catch(e) { __webpack_async_result__(e); } }, 1);
+} catch(e) { __webpack_async_result__(e); } });
 
 /***/ },
 
@@ -933,12 +874,13 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony export */   k: () => (/* binding */ findHandler)
 /* harmony export */ });
 /* harmony import */ var _utils_logging_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(974);
+/* harmony import */ var _utils_closures_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(801);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
 
 const { STParse } = STPALib;
-const {
-  SlashCommandNamedArgumentAssignment,
-  SlashCommandBreakController
-} = await getUnstableContext.category("$SlashCommand/Closures");
 async function findHandler(args, val) {
   STPALib.STAssert.isString(
     args.dict,
@@ -961,37 +903,7 @@ async function findHandler(args, val) {
     dict,
     (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'dict' argument must be a dictionary.")
   );
-  const closure = val;
-  if (closure.argumentList.length === 0) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "value";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length === 1) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "key";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length === 2) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "dict";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length > 0) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[0].name;
-    closure.providedArgumentList[0] = ass;
-  }
-  if (closure.argumentList.length > 1) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[1].name;
-    closure.providedArgumentList[1] = ass;
-  }
-  if (closure.argumentList.length > 2) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[2].name;
-    closure.providedArgumentList[2] = ass;
-  }
+  const closure = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .closureArgHandler */ .m)(val, "value", "key", "dict");
   const iter = find_last ? Object.entries(dict).reverse() : Object.entries(dict);
   if (closure.argumentList.length > 2) {
     closure.providedArgumentList[2].value = JSON.stringify(dict);
@@ -1003,7 +915,7 @@ async function findHandler(args, val) {
     if (closure.argumentList.length > 1) {
       closure.providedArgumentList[1].value = key;
     }
-    closure.breakController = new SlashCommandBreakController();
+    closure.breakController = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .scopeBreaker */ .T)();
     const result = await closure.execute();
     if (result.isAborted || result.isBreak) return args._scope.pipe;
     const value_passed = STParse.toBoolean(result.pipe);
@@ -1015,7 +927,7 @@ async function findHandler(args, val) {
 }
 
 __webpack_async_result__();
-} catch(e) { __webpack_async_result__(e); } }, 1);
+} catch(e) { __webpack_async_result__(e); } });
 
 /***/ },
 
@@ -1183,12 +1095,13 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony export */   lJ: () => (/* binding */ groupByHandler)
 /* harmony export */ });
 /* harmony import */ var _utils_logging_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(974);
+/* harmony import */ var _utils_closures_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(801);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__]);
+var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
+_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+
 
 const { STParse } = STPALib;
-const {
-  SlashCommandNamedArgumentAssignment,
-  SlashCommandBreakController
-} = await getUnstableContext.category("$SlashCommand/Closures");
 async function mapHandler(args, val) {
   STPALib.STAssert.isString(
     args.dict,
@@ -1203,37 +1116,7 @@ async function mapHandler(args, val) {
     dict,
     (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'dict' argument must be a dictionary.")
   );
-  const closure = val;
-  if (closure.argumentList.length === 0) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "value";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length === 1) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "key";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length === 2) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "dict";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length > 0) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[0].name;
-    closure.providedArgumentList[0] = ass;
-  }
-  if (closure.argumentList.length > 1) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[1].name;
-    closure.providedArgumentList[1] = ass;
-  }
-  if (closure.argumentList.length > 2) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[2].name;
-    closure.providedArgumentList[2] = ass;
-  }
+  const closure = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .closureArgHandler */ .m)(val, "value", "key", "dict");
   const iter = Object.entries(dict);
   if (closure.argumentList.length > 2) {
     closure.providedArgumentList[2].value = JSON.stringify(dict);
@@ -1247,7 +1130,7 @@ async function mapHandler(args, val) {
     if (closure.argumentList.length > 1) {
       closure.providedArgumentList[1].value = key;
     }
-    closure.breakController = new SlashCommandBreakController();
+    closure.breakController = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .scopeBreaker */ .T)();
     const result = await closure.execute();
     if (result.isAborted) break;
     if (result.isBreak) {
@@ -1292,47 +1175,7 @@ async function reduceHandler(args, val) {
     acc = iter[0][1];
     start_index = 1;
   }
-  const closure = val;
-  if (closure.argumentList.length === 0) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "acc";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length === 1) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "value";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length === 2) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "key";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length === 3) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "dict";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length > 0) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[0].name;
-    closure.providedArgumentList[0] = ass;
-  }
-  if (closure.argumentList.length > 1) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[1].name;
-    closure.providedArgumentList[1] = ass;
-  }
-  if (closure.argumentList.length > 2) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[2].name;
-    closure.providedArgumentList[2] = ass;
-  }
-  if (closure.argumentList.length > 3) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[3].name;
-    closure.providedArgumentList[3] = ass;
-  }
+  const closure = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .closureArgHandler */ .m)(val, "acc", "value", "key", "dict");
   if (closure.argumentList.length > 3) {
     closure.providedArgumentList[3].value = JSON.stringify(dict);
   }
@@ -1348,7 +1191,7 @@ async function reduceHandler(args, val) {
     if (closure.argumentList.length > 2) {
       closure.providedArgumentList[2].value = key;
     }
-    closure.breakController = new SlashCommandBreakController();
+    closure.breakController = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .scopeBreaker */ .T)();
     const result = await closure.execute();
     if (result.isAborted) break;
     if (result.isBreak) {
@@ -1400,37 +1243,7 @@ async function groupByHandler(args, val) {
     items,
     (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'list' argument must be an array.")
   );
-  const closure = val;
-  if (closure.argumentList.length === 0) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "item";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length === 1) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "index";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length === 2) {
-    const arg = new SlashCommandNamedArgumentAssignment();
-    arg.name = "list";
-    closure.argumentList.push(arg);
-  }
-  if (closure.argumentList.length > 0) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[0].name;
-    closure.providedArgumentList[0] = ass;
-  }
-  if (closure.argumentList.length > 1) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[1].name;
-    closure.providedArgumentList[1] = ass;
-  }
-  if (closure.argumentList.length > 2) {
-    const ass = new SlashCommandNamedArgumentAssignment();
-    ass.name = closure.argumentList[2].name;
-    closure.providedArgumentList[2] = ass;
-  }
+  const closure = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .closureArgHandler */ .m)(val, "item", "index", "list");
   if (closure.argumentList.length > 2) {
     closure.providedArgumentList[2].value = JSON.stringify(items);
   }
@@ -1444,7 +1257,7 @@ async function groupByHandler(args, val) {
     if (closure.argumentList.length > 1) {
       closure.providedArgumentList[1].value = String(i);
     }
-    closure.breakController = new SlashCommandBreakController();
+    closure.breakController = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .scopeBreaker */ .T)();
     const result = await closure.execute();
     if (result.isAborted) break;
     if (result.isBreak) {
@@ -1464,7 +1277,7 @@ async function groupByHandler(args, val) {
 }
 
 __webpack_async_result__();
-} catch(e) { __webpack_async_result__(e); } }, 1);
+} catch(e) { __webpack_async_result__(e); } });
 
 /***/ },
 
