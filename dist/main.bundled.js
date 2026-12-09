@@ -161,15 +161,18 @@ __webpack_require__.dn(enum_cmds);
 
 __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 /* harmony import */ var _enum_cmds_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(625);
-/* harmony import */ var _trans_cmds_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(391);
-var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_trans_cmds_js__WEBPACK_IMPORTED_MODULE_1__]);
+/* harmony import */ var _search_cmds_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(330);
+/* harmony import */ var _trans_cmds_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(391);
+var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_trans_cmds_js__WEBPACK_IMPORTED_MODULE_2__]);
 var __webpack_async_dependencies_result__ = (__webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__);
-_trans_cmds_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_result__[0];
+_trans_cmds_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_async_dependencies_result__[0];
+
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
   (0,_enum_cmds_js__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)();
-  (0,_trans_cmds_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)();
+  (0,_search_cmds_js__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)();
+  (0,_trans_cmds_js__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A)();
 });
 __webpack_require__.dn(__WEBPACK_DEFAULT_EXPORT__);
 
@@ -179,6 +182,115 @@ __webpack_require__.dn(__WEBPACK_DEFAULT_EXPORT__);
 
 __webpack_async_result__();
 } catch(e) { __webpack_async_result__(e); } });
+
+/***/ },
+
+/***/ 330
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
+
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  A: () => (/* binding */ search_cmds)
+});
+
+// EXTERNAL MODULE: ./src/utils/logging.js
+var logging = __webpack_require__(974);
+;// ./src/core/cmds/colls/search-handlers.js
+
+const { STParse } = STPALib;
+async function atHandler(args, val) {
+  STPALib.STAssert.isString(
+    args.index,
+    (0,logging/* extTagger */.Ob)("The 'index' argument can not be a closure.")
+  );
+  STPALib.STAssert.isString(
+    val,
+    (0,logging/* extTagger */.Ob)("The value can not be a closure.")
+  );
+  const index = STParse.parse(args.index);
+  let index_list = [];
+  if (!Array.isArray(index)) {
+    index_list.push(index);
+  } else {
+    index_list = index;
+  }
+  const coll = STParse.varParse(val, args._scope);
+  if (typeof coll !== "object" || coll === null)
+    throw new TypeError((0,logging/* extTagger */.Ob)("The unnamed argument must be a list or a dictionary."));
+  let result = (
+    /** @type {Record<string, unknown>|unknown[]} */
+    coll
+  );
+  while (index_list.length > 0) {
+    const ci = index_list.shift();
+    if (Array.isArray(result) && typeof ci === "number") {
+      result = result.slice(ci)[0];
+    } else if (typeof result === "object" && result !== null && typeof ci === "string") {
+      result = /** @type {Record<string, unknown>} */
+      result[ci];
+    } else {
+      return "";
+    }
+  }
+  return typeof result === "string" ? result : JSON.stringify(result);
+}
+
+// EXTERNAL MODULE: ./src/utils/help-strings.js
+var help_strings = __webpack_require__(827);
+;// ./src/core/cmds/colls/search-cmds.js
+
+
+const {
+  SlashCommand,
+  SlashCommandParser,
+  SlashCommandNamedArgument,
+  SlashCommandArgument,
+  ARGUMENT_TYPE
+} = SillyTavern.getContext();
+const { EnumProviders } = STPALib;
+const shorthandCollProv = EnumProviders.shorthandAndTypeEnum("all", "list", "dictionary");
+/* harmony default export */ const search_cmds = (async () => {
+  SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+    name: "coll-at",
+    aliases: ["list-at", "dict-at"],
+    callback: atHandler,
+    namedArgumentList: [
+      SlashCommandNamedArgument.fromProps({
+        name: "index",
+        description: "The index or key of the item to get",
+        typeList: [
+          ARGUMENT_TYPE.NUMBER,
+          ARGUMENT_TYPE.STRING,
+          ARGUMENT_TYPE.LIST
+        ],
+        isRequired: true
+      })
+    ],
+    unnamedArgumentList: [
+      SlashCommandArgument.fromProps({
+        description: "The collection to get the item from",
+        typeList: [
+          ARGUMENT_TYPE.LIST,
+          ARGUMENT_TYPE.DICTIONARY,
+          "variable shorthand"
+        ],
+        enumProvider: shorthandCollProv,
+        forceEnum: true,
+        isRequired: true
+      })
+    ],
+    splitUnnamedArgument: true,
+    helpString: (0,help_strings/* simpleHelp */.Q)([
+      "Gets an item from a collection \u2014 a list or a dict \u2014 by index or key.",
+      "The !%index/% named argument takes an integer index into a list, a string key into a dict, or a JSON array of either as a path walked from left to right.",
+      "The collection can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a literal JSON array or object."
+    ]),
+    returns: "The item at the given index or key"
+  }));
+});
+__webpack_require__.dn(search_cmds);
+
 
 /***/ },
 
@@ -206,6 +318,7 @@ const shorthandAllProv = EnumProviders.shorthandAndTypeEnum("all", "all");
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "coll-map",
+    aliases: ["list-map", "dict-map"],
     callback: _trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .mapHandler */ .N,
     namedArgumentList: [
       SlashCommandNamedArgument.fromProps({
@@ -240,6 +353,7 @@ const shorthandAllProv = EnumProviders.shorthandAndTypeEnum("all", "all");
   }));
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "coll-reduce",
+    aliases: ["list-reduce", "dict-reduce"],
     callback: _trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .reduceHandler */ .H,
     namedArgumentList: [
       SlashCommandNamedArgument.fromProps({
@@ -1216,84 +1330,10 @@ const {
 } = SillyTavern.getContext();
 const { EnumProviders } = STPALib;
 const shorthandListProv = EnumProviders.shorthandAndTypeEnum("all", "list");
-const shorthandDictProv = EnumProviders.shorthandAndTypeEnum("all", "dictionary");
-const shorthandAllProv = EnumProviders.shorthandAndTypeEnum("all", "all");
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
-    name: "dict-map",
-    callback: _trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .mapHandler */ .ND,
-    namedArgumentList: [
-      SlashCommandNamedArgument.fromProps({
-        name: "dict",
-        description: "The dict to map",
-        typeList: [
-          ARGUMENT_TYPE.DICTIONARY,
-          "variable shorthand"
-        ],
-        enumProvider: shorthandDictProv,
-        forceEnum: true,
-        isRequired: true
-      })
-    ],
-    unnamedArgumentList: [
-      SlashCommandArgument.fromProps({
-        description: "The closure to map with",
-        typeList: [
-          ARGUMENT_TYPE.CLOSURE
-        ],
-        isRequired: true
-      })
-    ],
-    splitUnnamedArgument: false,
-    helpString: "",
-    returns: "The mapped list"
-  }));
-  SlashCommandParser.addCommandObject(SlashCommand.fromProps({
-    name: "dict-reduce",
-    callback: _trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .reduceHandler */ .HZ,
-    namedArgumentList: [
-      SlashCommandNamedArgument.fromProps({
-        name: "dict",
-        description: "The dict to reduce",
-        typeList: [
-          ARGUMENT_TYPE.DICTIONARY,
-          "variable shorthand"
-        ],
-        enumProvider: shorthandDictProv,
-        forceEnum: true,
-        isRequired: true
-      }),
-      SlashCommandNamedArgument.fromProps({
-        name: "initial",
-        description: "The initial value of the accumulator",
-        typeList: [
-          ARGUMENT_TYPE.STRING,
-          ARGUMENT_TYPE.NUMBER,
-          ARGUMENT_TYPE.BOOLEAN,
-          ARGUMENT_TYPE.LIST,
-          ARGUMENT_TYPE.DICTIONARY,
-          "variable shorthand"
-        ],
-        enumProvider: shorthandAllProv,
-        forceEnum: true
-      })
-    ],
-    unnamedArgumentList: [
-      SlashCommandArgument.fromProps({
-        description: "The closure to reduce with",
-        typeList: [
-          ARGUMENT_TYPE.CLOSURE
-        ],
-        isRequired: true
-      })
-    ],
-    splitUnnamedArgument: false,
-    helpString: "",
-    returns: "The reduced value"
-  }));
-  SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "dict-fromEntries",
-    callback: _trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .fromEntriesHandler */ .jr,
+    callback: _trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .fromEntriesHandler */ .j,
     unnamedArgumentList: [
       SlashCommandArgument.fromProps({
         description: "The [key, value] pairs to build the dict from",
@@ -1312,7 +1352,7 @@ const shorthandAllProv = EnumProviders.shorthandAndTypeEnum("all", "all");
   }));
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "dict-groupBy",
-    callback: _trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .groupByHandler */ .lJ,
+    callback: _trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .groupByHandler */ .l,
     namedArgumentList: [
       SlashCommandNamedArgument.fromProps({
         name: "list",
@@ -1356,10 +1396,8 @@ __webpack_async_result__();
 
 __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   HZ: () => (/* binding */ reduceHandler),
-/* harmony export */   ND: () => (/* binding */ mapHandler),
-/* harmony export */   jr: () => (/* binding */ fromEntriesHandler),
-/* harmony export */   lJ: () => (/* binding */ groupByHandler)
+/* harmony export */   j: () => (/* binding */ fromEntriesHandler),
+/* harmony export */   l: () => (/* binding */ groupByHandler)
 /* harmony export */ });
 /* harmony import */ var _utils_logging_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(974);
 /* harmony import */ var _utils_closures_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(801);
@@ -1369,109 +1407,6 @@ _utils_closures_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_r
 
 
 const { STParse } = STPALib;
-async function mapHandler(args, val) {
-  STPALib.STAssert.isString(
-    args.dict,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'dict' argument can not be a closure.")
-  );
-  STPALib.STAssert.isClosure(
-    val,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The unnamed argument must be a closure.")
-  );
-  const dict = STParse.varParse(args.dict, args._scope);
-  STPALib.STAssert.isObject(
-    dict,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'dict' argument must be a dictionary.")
-  );
-  const closure = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .closureArgHandler */ .m)(val, "value", "key", "dict");
-  const iter = Object.entries(dict);
-  if (closure.argumentList.length > 2) {
-    closure.providedArgumentList[2].value = JSON.stringify(dict);
-  }
-  let closure_break = false;
-  const mapped_list = [];
-  for (const [key, value] of iter) {
-    if (closure.argumentList.length > 0) {
-      closure.providedArgumentList[0].value = typeof value === "string" ? value : JSON.stringify(value);
-    }
-    if (closure.argumentList.length > 1) {
-      closure.providedArgumentList[1].value = key;
-    }
-    closure.breakController = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .scopeBreaker */ .T)();
-    const result = await closure.execute();
-    if (result.isAborted) break;
-    if (result.isBreak) {
-      closure_break = true;
-      break;
-    }
-    const mapped_item = STParse.parse(result.pipe);
-    mapped_list.push(mapped_item);
-  }
-  if (closure_break) {
-    return args._scope.pipe;
-  }
-  return JSON.stringify(mapped_list);
-}
-async function reduceHandler(args, val) {
-  STPALib.STAssert.isString(
-    args.dict,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'dict' argument can not be a closure.")
-  );
-  STPALib.STAssert.isClosure(
-    val,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The unnamed argument must be a closure.")
-  );
-  const dict = STParse.varParse(args.dict, args._scope);
-  STPALib.STAssert.isObject(
-    dict,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'dict' argument must be a dictionary.")
-  );
-  const iter = Object.entries(dict);
-  let acc;
-  let start_index = 0;
-  if (args.initial !== void 0) {
-    STPALib.STAssert.isString(
-      args.initial,
-      (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'initial' argument can not be a closure.")
-    );
-    acc = STParse.parse(args.initial);
-  } else {
-    if (iter.length === 0) {
-      throw new Error((0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("Can not reduce an empty dict without an initial value."));
-    }
-    acc = iter[0][1];
-    start_index = 1;
-  }
-  const closure = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .closureArgHandler */ .m)(val, "acc", "value", "key", "dict");
-  if (closure.argumentList.length > 3) {
-    closure.providedArgumentList[3].value = JSON.stringify(dict);
-  }
-  let closure_break = false;
-  for (let index = start_index; index < iter.length; index++) {
-    const [key, value] = iter[index];
-    if (closure.argumentList.length > 0) {
-      closure.providedArgumentList[0].value = typeof acc === "string" ? acc : JSON.stringify(acc);
-    }
-    if (closure.argumentList.length > 1) {
-      closure.providedArgumentList[1].value = typeof value === "string" ? value : JSON.stringify(value);
-    }
-    if (closure.argumentList.length > 2) {
-      closure.providedArgumentList[2].value = key;
-    }
-    closure.breakController = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .scopeBreaker */ .T)();
-    const result = await closure.execute();
-    if (result.isAborted) break;
-    if (result.isBreak) {
-      closure_break = true;
-      break;
-    }
-    acc = STParse.parse(result.pipe);
-  }
-  if (closure_break) {
-    return args._scope.pipe;
-  }
-  return typeof acc === "string" ? acc : JSON.stringify(acc);
-}
 async function fromEntriesHandler(args, val) {
   STPALib.STAssert.isString(
     val,
@@ -2859,40 +2794,8 @@ const {
   ARGUMENT_TYPE
 } = SillyTavern.getContext();
 const { EnumProviders } = STPALib;
-const numProv = EnumProviders.typeEnum("number");
 const shorthandListProv = EnumProviders.shorthandAndTypeEnum("all", "list");
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
-  SlashCommandParser.addCommandObject(SlashCommand.fromProps({
-    name: "list-at",
-    callback: _search_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .atHandler */ .my,
-    namedArgumentList: [
-      SlashCommandNamedArgument.fromProps({
-        name: "index",
-        description: "The index of the item to get.",
-        typeList: [
-          ARGUMENT_TYPE.NUMBER
-        ],
-        enumProvider: numProv,
-        forceEnum: true,
-        isRequired: true
-      })
-    ],
-    unnamedArgumentList: [
-      SlashCommandArgument.fromProps({
-        description: "The list to get the item from.",
-        typeList: [
-          ARGUMENT_TYPE.LIST,
-          "variable shorthand"
-        ],
-        enumProvider: shorthandListProv,
-        forceEnum: true,
-        isRequired: true
-      })
-    ],
-    splitUnnamedArgument: true,
-    helpString: "",
-    returns: "The item at the given index."
-  }));
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "list-indexOf",
     callback: _search_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .indexOfHandler */ .ki,
@@ -3022,8 +2925,7 @@ __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependen
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   Y0: () => (/* binding */ findIndexHandler),
 /* harmony export */   kc: () => (/* binding */ findHandler),
-/* harmony export */   ki: () => (/* binding */ indexOfHandler),
-/* harmony export */   my: () => (/* binding */ atHandler)
+/* harmony export */   ki: () => (/* binding */ indexOfHandler)
 /* harmony export */ });
 /* harmony import */ var _utils_logging_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(974);
 /* harmony import */ var _utils_closures_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(801);
@@ -3033,27 +2935,6 @@ _utils_closures_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_r
 
 
 const { STParse } = STPALib;
-async function atHandler(args, val) {
-  STPALib.STAssert.isString(
-    args.index,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'index' argument can not be a closure.")
-  );
-  STPALib.STAssert.isString(
-    val,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The value can not be a closure.")
-  );
-  const index = STParse.toInteger(args.index);
-  const list = STParse.varParse(val, args._scope);
-  STPALib.STAssert.isArray(
-    list,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The value must be an array.")
-  );
-  if (index >= list.length) {
-    throw new Error((0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("Index is out of bounds."));
-  }
-  const item = list.at(index);
-  return typeof item === "string" ? item : JSON.stringify(item);
-}
 async function indexOfHandler(args, val) {
   STPALib.STAssert.isString(
     args.search,
@@ -3198,35 +3079,6 @@ const shorthandListProv = EnumProviders.shorthandAndTypeEnum("all", "list");
 const shorthandAllProv = EnumProviders.shorthandAndTypeEnum("all", "all");
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (async () => {
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
-    name: "list-map",
-    callback: _trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .mapHandler */ .ND,
-    namedArgumentList: [
-      SlashCommandNamedArgument.fromProps({
-        name: "list",
-        description: "The list to map",
-        typeList: [
-          ARGUMENT_TYPE.LIST,
-          "variable shorthand"
-        ],
-        enumProvider: shorthandListProv,
-        forceEnum: true,
-        isRequired: true
-      })
-    ],
-    unnamedArgumentList: [
-      SlashCommandArgument.fromProps({
-        description: "The closure to map with",
-        typeList: [
-          ARGUMENT_TYPE.CLOSURE
-        ],
-        isRequired: true
-      })
-    ],
-    splitUnnamedArgument: false,
-    helpString: "",
-    returns: "The mapped list"
-  }));
-  SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "list-flat",
     callback: _trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .flatHandler */ .eB,
     namedArgumentList: [
@@ -3284,49 +3136,6 @@ const shorthandAllProv = EnumProviders.shorthandAndTypeEnum("all", "all");
     splitUnnamedArgument: false,
     helpString: "",
     returns: "The flattened mapped list"
-  }));
-  SlashCommandParser.addCommandObject(SlashCommand.fromProps({
-    name: "list-reduce",
-    callback: _trans_handlers_js__WEBPACK_IMPORTED_MODULE_0__/* .reduceHandler */ .HZ,
-    namedArgumentList: [
-      SlashCommandNamedArgument.fromProps({
-        name: "list",
-        description: "The list to reduce",
-        typeList: [
-          ARGUMENT_TYPE.LIST,
-          "variable shorthand"
-        ],
-        enumProvider: shorthandListProv,
-        forceEnum: true,
-        isRequired: true
-      }),
-      SlashCommandNamedArgument.fromProps({
-        name: "initial",
-        description: "The initial value of the accumulator",
-        typeList: [
-          ARGUMENT_TYPE.STRING,
-          ARGUMENT_TYPE.NUMBER,
-          ARGUMENT_TYPE.BOOLEAN,
-          ARGUMENT_TYPE.LIST,
-          ARGUMENT_TYPE.DICTIONARY,
-          "variable shorthand"
-        ],
-        enumProvider: shorthandAllProv,
-        forceEnum: true
-      })
-    ],
-    unnamedArgumentList: [
-      SlashCommandArgument.fromProps({
-        description: "The closure to reduce with",
-        typeList: [
-          ARGUMENT_TYPE.CLOSURE
-        ],
-        isRequired: true
-      })
-    ],
-    splitUnnamedArgument: false,
-    helpString: "",
-    returns: "The reduced value"
   }));
   SlashCommandParser.addCommandObject(SlashCommand.fromProps({
     name: "list-reduceRight",
@@ -3632,8 +3441,6 @@ __webpack_async_result__();
 __webpack_require__.a(__webpack_module__, async (__webpack_handle_async_dependencies__, __webpack_async_result__) => { try {
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   $O: () => (/* binding */ sliceHandler),
-/* harmony export */   HZ: () => (/* binding */ reduceHandler),
-/* harmony export */   ND: () => (/* binding */ mapHandler),
 /* harmony export */   T7: () => (/* binding */ reduceRightHandler),
 /* harmony export */   Uj: () => (/* binding */ toSplicedHandler),
 /* harmony export */   Ux: () => (/* binding */ flatMapHandler),
@@ -3652,49 +3459,6 @@ _utils_closures_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_async_dependencies_r
 
 
 const { STParse } = STPALib;
-async function mapHandler(args, val) {
-  STPALib.STAssert.isString(
-    args.list,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'list' argument can not be a closure.")
-  );
-  STPALib.STAssert.isClosure(
-    val,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The unnamed argument must be a closure.")
-  );
-  const list = STParse.varParse(args.list, args._scope);
-  STPALib.STAssert.isArray(
-    list,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'list' argument must be an array.")
-  );
-  const closure = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .closureArgHandler */ .m)(val, "item", "index", "list");
-  const iter = list.entries();
-  if (closure.argumentList.length > 2) {
-    closure.providedArgumentList[2].value = JSON.stringify(list);
-  }
-  let closure_break = false;
-  const mapped_list = [];
-  for (const [index, item] of iter) {
-    if (closure.argumentList.length > 0) {
-      closure.providedArgumentList[0].value = typeof item === "string" ? item : JSON.stringify(item);
-    }
-    if (closure.argumentList.length > 1) {
-      closure.providedArgumentList[1].value = index.toString();
-    }
-    closure.breakController = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .scopeBreaker */ .T)();
-    const result = await closure.execute();
-    if (result.isAborted) break;
-    if (result.isBreak) {
-      closure_break = true;
-      break;
-    }
-    const mapped_item = STParse.parse(result.pipe);
-    mapped_list.push(mapped_item);
-  }
-  if (closure_break) {
-    return args._scope.pipe;
-  }
-  return JSON.stringify(mapped_list);
-}
 async function flatHandler(args, val) {
   STPALib.STAssert.isString(
     val,
@@ -3761,65 +3525,6 @@ async function flatMapHandler(args, val) {
     return args._scope.pipe;
   }
   return JSON.stringify(flattened_list);
-}
-async function reduceHandler(args, val) {
-  STPALib.STAssert.isString(
-    args.list,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'list' argument can not be a closure.")
-  );
-  STPALib.STAssert.isClosure(
-    val,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The unnamed argument must be a closure.")
-  );
-  const list = STParse.varParse(args.list, args._scope);
-  STPALib.STAssert.isArray(
-    list,
-    (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'list' argument must be an array.")
-  );
-  let acc;
-  let start_index = 0;
-  if (args.initial !== void 0) {
-    STPALib.STAssert.isString(
-      args.initial,
-      (0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("The 'initial' argument can not be a closure.")
-    );
-    acc = STParse.parse(args.initial);
-  } else {
-    if (list.length === 0) {
-      throw new Error((0,_utils_logging_js__WEBPACK_IMPORTED_MODULE_0__/* .extTagger */ .Ob)("Can not reduce an empty list without an initial value."));
-    }
-    acc = list[0];
-    start_index = 1;
-  }
-  const closure = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .closureArgHandler */ .m)(val, "acc", "item", "index", "list");
-  if (closure.argumentList.length > 3) {
-    closure.providedArgumentList[3].value = JSON.stringify(list);
-  }
-  let closure_break = false;
-  for (let index = start_index; index < list.length; index++) {
-    const item = list[index];
-    if (closure.argumentList.length > 0) {
-      closure.providedArgumentList[0].value = typeof acc === "string" ? acc : JSON.stringify(acc);
-    }
-    if (closure.argumentList.length > 1) {
-      closure.providedArgumentList[1].value = typeof item === "string" ? item : JSON.stringify(item);
-    }
-    if (closure.argumentList.length > 2) {
-      closure.providedArgumentList[2].value = index.toString();
-    }
-    closure.breakController = (0,_utils_closures_js__WEBPACK_IMPORTED_MODULE_1__/* .scopeBreaker */ .T)();
-    const result = await closure.execute();
-    if (result.isAborted) break;
-    if (result.isBreak) {
-      closure_break = true;
-      break;
-    }
-    acc = STParse.parse(result.pipe);
-  }
-  if (closure_break) {
-    return args._scope.pipe;
-  }
-  return typeof acc === "string" ? acc : JSON.stringify(acc);
 }
 async function reduceRightHandler(args, val) {
   STPALib.STAssert.isString(
