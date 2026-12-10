@@ -35,7 +35,7 @@ export default webp.defineConfig({
         ],
     },
     optimization: {
-        minimize: false,
+        minimize: true,
         minimizer: [
             new TerserPlugin({
                 extractComments: false,
