@@ -2,18 +2,13 @@
     "compilerOptions": {
         "ignoreDeprecations": "6.0",
         "resolveJsonModule": true,
-        "checkJs": true,
         "target": "esnext",
         "module": "esnext",
-        "moduleResolution": "node",
-        "allowUmdGlobalAccess": true,
-        "allowSyntheticDefaultImports": true,
-        "strictBindCallApply": true
+        "moduleResolution": "node"
     },
     "extends": "../../../../jsconfig.json",
     "include": [
-        "./src/**/*",
-        "./types/**/*"
+        "./src/**/*"
     ],
     "exclude": [
         "**/node_modules/**",
