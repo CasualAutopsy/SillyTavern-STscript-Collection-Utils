@@ -8,16 +8,14 @@ import {
     entriesHandler,
     keysHandler,
     valuesHandler,
+    forEachHandler,
 } from './enum-handlers.js';
-
-import {
-    simpleHelp,
-} from '../../../utils/help-strings.js';
 
 const {
     SlashCommand,
     SlashCommandParser,
     SlashCommandArgument,
+    SlashCommandNamedArgument,
     ARGUMENT_TYPE,
 } = SillyTavern.getContext( );
 
@@ -46,11 +44,7 @@ export default async ( ) => {
             }),
         ],
         splitUnnamedArgument: false,
-        helpString: simpleHelp([
-            'Enumerates a collection — a list or a dict — as a JSON array of pairs.',
-            'Lists are enumerated as <code>[index, value]</code> pairs; dicts as <code>[key, value]</code> pairs.',
-            'The collection can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a literal JSON array or object.',
-        ]),
+        helpString: '',
         returns: 'A tuple of the collection\'s indices or keys and their values',
     }));
 
@@ -72,11 +66,7 @@ export default async ( ) => {
             }),
         ],
         splitUnnamedArgument: false,
-        helpString: simpleHelp([
-            'Enumerates a collection — a list or a dict — as a JSON array.',
-            'Lists are enumerated as their indices; dicts as their keys.',
-            'The collection can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a literal JSON array or object.',
-        ]),
+        helpString: '',
         returns: 'A list of the collection\'s indices or keys',
     }));
 
@@ -98,11 +88,40 @@ export default async ( ) => {
             }),
         ],
         splitUnnamedArgument: false,
-        helpString: simpleHelp([
-            'Enumerates a collection — a list or a dict — as a JSON array of its values.',
-            'The collection can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a literal JSON array or object.',
-        ]),
+        helpString: '',
         returns: 'A list of the collection\'s values',
+    }));
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'coll-forEach',
+        aliases: ['list-forEach', 'dict-forEach'],
+        callback: forEachHandler,
+        namedArgumentList: [
+            SlashCommandNamedArgument.fromProps({
+                name: 'coll',
+                description: 'The collection to iterate over',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    ARGUMENT_TYPE.DICTIONARY,
+                    'variable shorthand',
+                ],
+                enumProvider: shorthandCollProv,
+                forceEnum: true,
+                isRequired: true,
+            }),
+        ],
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The closure to execute for each item',
+                typeList: [
+                    ARGUMENT_TYPE.CLOSURE,
+                ],
+                isRequired: true,
+            }),
+        ],
+        splitUnnamedArgument: false,
+        helpString: '',
+        returns: 'void',
     }));
 
 };

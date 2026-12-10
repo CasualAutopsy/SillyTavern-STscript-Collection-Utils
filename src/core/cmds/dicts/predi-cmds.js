@@ -5,8 +5,6 @@
  */
 
 import {
-    everyHandler,
-    someHandler,
     includesHandler,
     hasHandler,
     isDictHandler,
@@ -26,66 +24,6 @@ const { EnumProviders } = STPALib;
 const shorthandDictProv = EnumProviders.shorthandAndTypeEnum('all', 'dictionary');
 
 export default async ( ) => {
-
-    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
-        name: 'dict-every',
-        callback: everyHandler,
-        namedArgumentList: [
-            SlashCommandNamedArgument.fromProps({
-                name: 'dict',
-                description: 'The dict to test every value of.',
-                typeList: [
-                    ARGUMENT_TYPE.DICTIONARY,
-                    'variable shorthand',
-                ],
-                enumProvider: shorthandDictProv,
-                forceEnum: true,
-                isRequired: true,
-            }),
-        ],
-        unnamedArgumentList: [
-            SlashCommandArgument.fromProps({
-                description: 'The closure to test each value with.',
-                typeList: [
-                    ARGUMENT_TYPE.CLOSURE,
-                ],
-                isRequired: true,
-            }),
-        ],
-        splitUnnamedArgument: false,
-        helpString: '',
-        returns: 'Whether every value passed the closure.',
-    }));
-
-    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
-        name: 'dict-some',
-        callback: someHandler,
-        namedArgumentList: [
-            SlashCommandNamedArgument.fromProps({
-                name: 'dict',
-                description: 'The dict to test the values of.',
-                typeList: [
-                    ARGUMENT_TYPE.DICTIONARY,
-                    'variable shorthand',
-                ],
-                enumProvider: shorthandDictProv,
-                forceEnum: true,
-                isRequired: true,
-            }),
-        ],
-        unnamedArgumentList: [
-            SlashCommandArgument.fromProps({
-                description: 'The closure to test each value with.',
-                typeList: [
-                    ARGUMENT_TYPE.CLOSURE,
-                ],
-                isRequired: true,
-            }),
-        ],
-        splitUnnamedArgument: false,
-        helpString: '',
-        returns: 'Whether at least one value passed the closure.',
-    }));
 
     SlashCommandParser.addCommandObject(SlashCommand.fromProps({
         name: 'dict-includes',

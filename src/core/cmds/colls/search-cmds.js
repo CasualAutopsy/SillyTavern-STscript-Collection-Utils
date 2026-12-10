@@ -6,11 +6,8 @@
 
 import {
     atHandler,
+    findHandler,
 } from './search-handlers.js';
-
-import {
-    simpleHelp,
-} from '../../../utils/help-strings.js';
 
 const {
     SlashCommand,
@@ -60,12 +57,48 @@ export default async ( ) => {
             }),
         ],
         splitUnnamedArgument: true,
-        helpString: simpleHelp([
-            'Gets an item from a collection — a list or a dict — by index or key.',
-            'The !%index/% named argument takes an integer index into a list, a string key into a dict, or a JSON array of either as a path walked from left to right.',
-            'The collection can be a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%) or a literal JSON array or object.',
-        ]),
+        helpString: '',
         returns: 'The item at the given index or key',
+    }));
+
+    SlashCommandParser.addCommandObject(SlashCommand.fromProps({
+        name: 'coll-find',
+        aliases: ['list-find', 'dict-find'],
+        callback: findHandler,
+        namedArgumentList: [
+            SlashCommandNamedArgument.fromProps({
+                name: 'coll',
+                description: 'The collection to search in.',
+                typeList: [
+                    ARGUMENT_TYPE.LIST,
+                    ARGUMENT_TYPE.DICTIONARY,
+                    'variable shorthand',
+                ],
+                enumProvider: shorthandCollProv,
+                forceEnum: true,
+                isRequired: true,
+            }),
+            SlashCommandNamedArgument.fromProps({
+                name: 'last',
+                description: '(Lists only) Search through a list in reverse order.',
+                typeList: [
+                    ARGUMENT_TYPE.BOOLEAN,
+                ],
+                isRequired: false,
+            }),
+        ],
+        unnamedArgumentList: [
+            SlashCommandArgument.fromProps({
+                description: 'The closure to search with.',
+                typeList: [
+                    ARGUMENT_TYPE.CLOSURE,
+                ],
+                isRequired: true,
+            }),
+        ],
+        splitUnnamedArgument: false,
+        helpString: '',
+        returns: 'The found value or an empty string.',
     }));
 
 };

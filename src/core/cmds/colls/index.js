@@ -3,11 +3,15 @@
  */
 
 import enumCMDs from './enum-cmds.js';
+import filterCMDs from './filter-cmds.js';
+import prediCMDs from './predi-cmds.js';
 import searchCMDs from './search-cmds.js';
 import transCMDs from './trans-cmds.js';
 
 export default async ( ) => {
     enumCMDs( );
+    filterCMDs( );
+    prediCMDs( );
     searchCMDs( );
     transCMDs( );
 };
