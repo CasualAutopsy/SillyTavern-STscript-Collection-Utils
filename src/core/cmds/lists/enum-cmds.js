@@ -1,3 +1,9 @@
+/**
+ * @file Registration of the SillyTavern slash commands that enumerates and iterates lists.
+ *
+ * @see {@link ./enum-handlers.js} - Where the slash command callbacks are written.
+ */
+
 import {
     zipHandler,
 } from './enum-handlers.js';

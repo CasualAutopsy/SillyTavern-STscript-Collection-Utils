@@ -1,3 +1,8 @@
+/**
+ * @file Handlers for the SillyTavern slash commands that search collections.
+ *
+ * @see {@link ./search-cmds.js} - Where these handlers are used to register the slash commands.
+ */
 
 import { extTagger } from '../../../utils/logging.js';
 import { scopeBreaker, closureArgHandler } from '../../../utils/closures.js';
@@ -11,22 +16,19 @@ const { STParse } = STPALib;
 
 
 /**
- * Gets an item from a collection — a list or a dict — by index or key.
+ * STscript CMD `/coll-at` — Gets the item at the given index or key in a collection.
  *
- * The `index` named argument is resolved from a literal string into
- * an integer, a string, or an array of either; a single value is
- * wrapped into a one-element path. The path is walked from left to
- * right, where an integer steps into a list and a string steps into
- * a dict.
+ * The `index` named argument is resolved from a literal string into a
+ * number, a string, or a list of numbers and strings, and `val` from
+ * either a variable shorthand or a literal string into a list or a
+ * dictionary. The collection is walked step by step: each number
+ * indexes into a list, and each string looks up a key in a dictionary.
  *
- * The `val` unnamed argument is resolved from either a
- * variable shorthand or a literal string into a list or a dict.
+ * The item is returned as a string: a string item as-is, anything else
+ * as a JSON string. An empty string is returned if a step of the walk
+ * does not match the collection.
  *
- * The item is returned as a string — raw strings pass through,
- * everything else is stringified. When a step cannot be taken
- * against the value at that point, an empty string is returned.
- *
- * @param {NamedArguments} args - The index argument and the STscript scope.
+ * @param {NamedArguments} args - Named arguments and STscript scope.
  * @param {UnnamedArguments} val - The collection to get the item from.
  *
  * @returns {Promise<string>} The item at the given index or key as a string.
@@ -85,10 +87,27 @@ export async function atHandler(args, val) {
 }
 
 /**
- * @param {NamedArguments} args
- * @param {UnnamedArguments} val
+ * STscript CMD `/coll-find` — Finds the first item in a collection that passes a closure.
  *
- * @returns {Promise<string>}
+ * The `coll` named argument is resolved from either a variable shorthand
+ * or a literal string into a list or a dictionary, and is iterated over,
+ * from the end if `last` is true. The closure receives the current value,
+ * its key, and the full collection in that order, and its return value is
+ * parsed into a boolean.
+ *
+ * Iteration stops at the first passing item; a break or an abort returns
+ * the previous pipe value instead. The found value is returned as a
+ * string, or an empty string if nothing matched.
+ *
+ * @param {NamedArguments} args - Named arguments and STscript scope.
+ * @param {UnnamedArguments} val - The closure to search with.
+ *
+ * @returns {Promise<string>} The found value as a string.
+ *
+ * @throws {TypeError} if `args.coll` is a closure.
+ * @throws {TypeError} if `args.last` is a closure.
+ * @throws {TypeError} if `args.coll` does not resolve to a list or a dictionary.
+ * @throws {TypeError} if `val` is not a closure.
  */
 export async function findHandler(args, val) {
 

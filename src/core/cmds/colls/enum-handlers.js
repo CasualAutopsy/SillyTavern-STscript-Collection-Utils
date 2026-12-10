@@ -1,5 +1,7 @@
 /**
- * @file Handlers for the SillyTavern slash commands that enumerate collections.
+ * @file Handlers for the SillyTavern slash commands that enumerate and iterate collections.
+ *
+ * @see {@link ./enum-cmds.js} - Where these handlers are used to register the slash commands.
  */
 
 import { extTagger } from '../../../utils/logging.js';
@@ -14,21 +16,20 @@ const { STParse } = STPALib;
 
 
 /**
- * Enumerates a collection — a list or a dict — as JSON `[index, value]` pairs.
+ * STscript CMD `/coll-entries` — Gets the [key, value] entries of a collection.
  *
- * The unnamed argument `val` is resolved from either
- * a variable shorthand or a literal string,
- * then enumerated into a list of index and value pairs when it resolves to a list,
- * or key and value pairs when it resolves to a dict, before being stringified.
+ * The `val` unnamed argument is resolved from either a variable shorthand
+ * or a literal string into a list or a dictionary. The entries pair each
+ * value with its list index or dictionary key.
  *
  * @param {NamedArguments} scope - Named arguments and STscript scope.
  * Only the scope is used for parsing scope variable shorthands.
- * @param {UnnamedArguments} val - The collection to enumerate. Must be a literal string.
+ * @param {UnnamedArguments} val - The collection to get the entries from.
  *
- * @returns {Promise<string>} The stringified collection entries.
+ * @returns {Promise<string>} The entries as a JSON string of [key, value] tuples.
  *
- * @throws {TypeError} if `val` is a `SlashCommandClosure`.
- * @throws {TypeError} if `val` does not resolve to an array or an object.
+ * @throws {TypeError} if `val` is a closure.
+ * @throws {TypeError} if `val` does not resolve to a list or a dictionary.
  */
 export async function entriesHandler(scope, val) {
 
@@ -53,21 +54,20 @@ export async function entriesHandler(scope, val) {
 
 
 /**
- * Enumerates a collection — a list or a dict — as a JSON index or key list.
+ * STscript CMD `/coll-keys` — Gets the indices or keys of a collection.
  *
- * The unnamed argument `val` is resolved from either
- * a variable shorthand or a literal string,
- * then enumerated into a list of indices when it resolves to a list,
- * or keys when it resolves to a dict, before being stringified.
+ * The `val` unnamed argument is resolved from either a variable shorthand
+ * or a literal string into a list or a dictionary. A list yields its
+ * indices, and a dictionary its keys.
  *
  * @param {NamedArguments} scope - Named arguments and STscript scope.
  * Only the scope is used for parsing scope variable shorthands.
- * @param {UnnamedArguments} val - The collection to enumerate. Must be a literal string.
+ * @param {UnnamedArguments} val - The collection to get the keys from.
  *
- * @returns {Promise<string>} The stringified collection keys.
+ * @returns {Promise<string>} The indices or keys as a JSON string.
  *
- * @throws {TypeError} if `val` is a `SlashCommandClosure`.
- * @throws {TypeError} if `val` does not resolve to an array or an object.
+ * @throws {TypeError} if `val` is a closure.
+ * @throws {TypeError} if `val` does not resolve to a list or a dictionary.
  */
 export async function keysHandler(scope, val) {
 
@@ -92,21 +92,19 @@ export async function keysHandler(scope, val) {
 
 
 /**
- * Enumerates a collection — a list or a dict — as a JSON value list.
+ * STscript CMD `/coll-values` — Gets the values of a collection.
  *
- * The unnamed argument `val` is resolved from either
- * a variable shorthand or a literal string,
- * then enumerated into a list of values before being stringified,
- * regardless of whether it resolves to a list or a dict.
+ * The `val` unnamed argument is resolved from either a variable shorthand
+ * or a literal string into a list or a dictionary.
  *
  * @param {NamedArguments} scope - Named arguments and STscript scope.
  * Only the scope is used for parsing scope variable shorthands.
- * @param {UnnamedArguments} val - The collection to enumerate. Must be a literal string.
+ * @param {UnnamedArguments} val - The collection to get the values from.
  *
- * @returns {Promise<string>} The stringified collection values.
+ * @returns {Promise<string>} The values as a JSON string.
  *
- * @throws {TypeError} if `val` is a `SlashCommandClosure`.
- * @throws {TypeError} if `val` does not resolve to an array or an object.
+ * @throws {TypeError} if `val` is a closure.
+ * @throws {TypeError} if `val` does not resolve to a list or a dictionary.
  */
 export async function valuesHandler(scope, val) {
 
@@ -130,10 +128,24 @@ export async function valuesHandler(scope, val) {
 }
 
 /**
- * @param {NamedArguments} args
- * @param {UnnamedArguments} val
+ * STscript CMD `/coll-forEach` — Runs a closure for each entry in a collection.
  *
- * @returns {Promise<string>}
+ * The `coll` named argument is resolved from either a variable shorthand
+ * or a literal string into a list or a dictionary, and is iterated over.
+ * The closure receives the current value, its key, and the full collection
+ * in that order.
+ *
+ * The previous pipe value is returned; a break or an abort stops the
+ * iteration early.
+ *
+ * @param {NamedArguments} args - Named arguments and STscript scope.
+ * @param {UnnamedArguments} val - The closure to execute for each item.
+ *
+ * @returns {Promise<string>} The previous pipe value.
+ *
+ * @throws {TypeError} if `args.coll` is a closure.
+ * @throws {TypeError} if `args.coll` does not resolve to a list or a dictionary.
+ * @throws {TypeError} if `val` is not a closure.
  */
 export async function forEachHandler(args, val) {
 

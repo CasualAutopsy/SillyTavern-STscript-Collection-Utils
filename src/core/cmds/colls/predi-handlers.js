@@ -1,3 +1,9 @@
+/**
+ * @file Handlers for the SillyTavern slash commands that test predicates on collections.
+ *
+ * @see {@link ./predi-cmds.js} - Where these handlers are used to register the slash commands.
+ */
+
 import { extTagger } from '../../../utils/logging.js';
 import { scopeBreaker, closureArgHandler } from '../../../utils/closures.js';
 
@@ -10,10 +16,25 @@ const { STParse } = STPALib;
 
 
 /**
- * @param {NamedArguments} args
- * @param {UnnamedArguments} val
+ * STscript CMD `/coll-every` — Checks if every value in a collection passes a closure.
  *
- * @returns {Promise<string>}
+ * The `coll` named argument is resolved from either a variable shorthand
+ * or a literal string into a list or a dictionary, and is iterated over.
+ * The closure receives the current value, its key, and the full collection
+ * in that order, and its return value is parsed into a boolean.
+ *
+ * The result is returned as the string `'true'` or `'false'`; an empty
+ * collection returns `'true'`. A break or an abort returns the previous
+ * pipe value instead.
+ *
+ * @param {NamedArguments} args - Named arguments and STscript scope.
+ * @param {UnnamedArguments} val - The closure to test with.
+ *
+ * @returns {Promise<string>} Whether every value passed the closure, as a string.
+ *
+ * @throws {TypeError} if `args.coll` is a closure.
+ * @throws {TypeError} if `args.coll` does not resolve to a list or a dictionary.
+ * @throws {TypeError} if `val` is not a closure.
  */
 export async function everyHandler(args, val) {
 
@@ -76,10 +97,25 @@ export async function everyHandler(args, val) {
 
 
 /**
- * @param {NamedArguments} args
- * @param {UnnamedArguments} val
+ * STscript CMD `/coll-some` — Checks if any value in a collection passes a closure.
  *
- * @returns {Promise<string>}
+ * The `coll` named argument is resolved from either a variable shorthand
+ * or a literal string into a list or a dictionary, and is iterated over.
+ * The closure receives the current value, its key, and the full collection
+ * in that order, and its return value is parsed into a boolean.
+ *
+ * The result is returned as the string `'true'` or `'false'`; an empty
+ * collection returns `'false'`. A break or an abort returns the previous
+ * pipe value instead.
+ *
+ * @param {NamedArguments} args - Named arguments and STscript scope.
+ * @param {UnnamedArguments} val - The closure to test with.
+ *
+ * @returns {Promise<string>} Whether any value passed the closure, as a string.
+ *
+ * @throws {TypeError} if `args.coll` is a closure.
+ * @throws {TypeError} if `args.coll` does not resolve to a list or a dictionary.
+ * @throws {TypeError} if `val` is not a closure.
  */
 export async function someHandler(args, val) {
 

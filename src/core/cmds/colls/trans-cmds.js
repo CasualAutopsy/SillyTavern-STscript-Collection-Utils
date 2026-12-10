@@ -1,4 +1,8 @@
-
+/**
+ * @file Registration of the SillyTavern slash commands that transform collections.
+ *
+ * @see {@link ./trans-handlers.js} - Where the slash command callbacks are written.
+ */
 
 import {
     mapHandler,

@@ -1,3 +1,8 @@
+/**
+ * @file Handlers for the SillyTavern slash commands that transform collections.
+ *
+ * @see {@link ./trans-cmds.js} - Where these handlers are used to register the slash commands.
+ */
 
 import { extTagger } from '../../../utils/logging.js';
 import { scopeBreaker, closureArgHandler } from '../../../utils/closures.js';
@@ -10,21 +15,15 @@ const { STParse } = STPALib;
  */
 
 /**
- * Maps a collection — a list or a dict — using a closure.
+ * STscript CMD `/coll-map` — Maps a collection with a closure, returning a list of the mapped items.
  *
- * The `coll` named argument is resolved from either a
- * variable shorthand or a literal string into a list or a dict.
+ * The `coll` named argument is resolved from either a variable shorthand
+ * or a literal string into a list or a dictionary, and is iterated over.
+ * The closure receives the current value, its key, and the full collection
+ * in that order, and its return value is parsed into the mapped item.
  *
- * The collection is iterated over, and the closure is executed for each entry.
- * The closure receives the current item, its index or key, and the full
- * collection as arguments, in that order; the names can be changed via the
- * closure's own argument list. The closure's return value is parsed and
- * collected into the mapped list.
- *
- * The result is always a list of the mapped items, whether the collection
- * resolves to a list or a dict.
- *
- * If the map command hits a break, it returns the previous pipe value instead of the mapped list.
+ * The mapped list is returned as a JSON string. A break returns the
+ * previous pipe value instead; an abort returns the items mapped so far.
  *
  * @param {NamedArguments} args - Named arguments and STscript scope.
  * @param {UnnamedArguments} val - The closure to map with.
@@ -32,7 +31,7 @@ const { STParse } = STPALib;
  * @returns {Promise<string>} The mapped list as a JSON string or the previous pipe value.
  *
  * @throws {TypeError} if `args.coll` is a closure.
- * @throws {TypeError} if `args.coll` was not parsed into a list or a dictionary.
+ * @throws {TypeError} if `args.coll` does not resolve to a list or a dictionary.
  * @throws {TypeError} if `val` is not a closure.
  */
 export async function mapHandler(args, val) {
@@ -101,23 +100,19 @@ export async function mapHandler(args, val) {
 }
 
 /**
- * Reduces a collection — a list or a dict — using a closure.
+ * STscript CMD `/coll-reduce` — Reduces a collection to a single value using a closure.
  *
- * The `coll` named argument is resolved from either a
- * variable shorthand or a literal string into a list or a dict.
+ * The `coll` named argument is resolved from either a variable shorthand
+ * or a literal string into a list or a dictionary. The optional `initial`
+ * named argument is resolved the same way into the accumulator's starting
+ * value; without it, the first entry seeds the accumulator, and an empty
+ * collection throws.
  *
- * The optional `initial` named argument is resolved from either a
- * variable shorthand or a literal string into the accumulator's starting
- * value. If it is omitted, the first entry of the collection is used as the
- * starting value instead, and reducing an empty collection throws.
- *
- * The collection is iterated over, and the closure is executed for each
- * entry. The closure receives the accumulator, the current item, its index
- * or key, and the full collection as arguments, in that order; the names can
- * be changed via the closure's own argument list. The closure's return value
- * is parsed and becomes the next accumulator value.
- *
- * If the reduce command hits a break, it returns the previous pipe value instead of the reduced value.
+ * The closure receives the accumulator, the current value, its key, and
+ * the full collection in that order, and its return value becomes the
+ * next accumulator value. The reduced value is returned as a string.
+ * A break returns the previous pipe value; an abort returns the
+ * accumulator so far.
  *
  * @param {NamedArguments} args - Named arguments and STscript scope.
  * @param {UnnamedArguments} val - The closure to reduce with.
@@ -126,7 +121,7 @@ export async function mapHandler(args, val) {
  *
  * @throws {TypeError} if `args.coll` is a closure.
  * @throws {TypeError} if `args.initial` is a closure.
- * @throws {TypeError} if `args.coll` was not parsed into a list or a dictionary.
+ * @throws {TypeError} if `args.coll` does not resolve to a list or a dictionary.
  * @throws {TypeError} if `val` is not a closure.
  * @throws {Error} if the collection is empty and `initial` was not provided.
  */

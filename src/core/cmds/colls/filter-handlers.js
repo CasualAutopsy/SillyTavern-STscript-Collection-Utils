@@ -1,3 +1,9 @@
+/**
+ * @file Handlers for the SillyTavern slash commands that filter collections.
+ *
+ * @see {@link ./filter-cmds.js} - Where these handlers are used to register the slash commands.
+ */
+
 import { extTagger } from '../../../utils/logging.js';
 import { scopeBreaker, closureArgHandler } from '../../../utils/closures.js';
 
@@ -9,10 +15,24 @@ const { STParse } = STPALib;
  */
 
 /**
- * @param {NamedArguments} args
- * @param {UnnamedArguments} val
+ * STscript CMD `/coll-filter` — Filters a collection with a closure, keeping the values that pass.
  *
- * @returns {Promise<string>}
+ * The `coll` named argument is resolved from either a variable shorthand
+ * or a literal string into a list or a dictionary, and is iterated over.
+ * The closure receives the current value, its key, and the full collection
+ * in that order, and its return value is parsed into a boolean.
+ *
+ * The filtered list is returned as a JSON string. A break returns the
+ * previous pipe value instead; an abort returns the values kept so far.
+ *
+ * @param {NamedArguments} args - Named arguments and STscript scope.
+ * @param {UnnamedArguments} val - The closure to filter the collection with.
+ *
+ * @returns {Promise<string>} The filtered list as a JSON string or the previous pipe value.
+ *
+ * @throws {TypeError} if `args.coll` is a closure.
+ * @throws {TypeError} if `args.coll` does not resolve to a list or a dictionary.
+ * @throws {TypeError} if `val` is not a closure.
  */
 export async function filterHandler(args, val) {
 

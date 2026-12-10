@@ -1,3 +1,9 @@
+/**
+ * @file Registration of the SillyTavern slash commands that filter collections.
+ *
+ * @see {@link ./filter-handlers.js} - Where the slash command callbacks are written.
+ */
+
 import {
     filterHandler,
 } from './filter-handlers.js';

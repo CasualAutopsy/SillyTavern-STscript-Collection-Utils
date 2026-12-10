@@ -1,5 +1,5 @@
 /**
- * @file Registration of the SillyTavern slash commands that enumerate collections.
+ * @file Registration of the SillyTavern slash commands that enumerate and iterate collections.
  *
  * @see {@link ./enum-handlers.js} - Where the slash command callbacks are written.
  */
