@@ -115,20 +115,21 @@ export async function pushHandler(args, vals) {
  */
 export async function popHandler(args, val) {
 
-    STPALib.STAssert.isString(
-        val,
-        extTagger('The value can not be a closure.'),
-    );
-
     /** @type {number} */
     let pop_n;
+
+    STPALib.STAssert.isString(
+        val,
+        extTagger('The unnamed argument can not be a closure.'),
+    );
+
     if (typeof args.n !== 'undefined') {
         STPALib.STAssert.isString(
             args.n,
-            extTagger('The \'n\' argument can not be a closure.'),
+            extTagger('The "n" argument can not be a closure.'),
         );
 
-        pop_n = STParse.toNumber(args.n);
+        pop_n = STParse.toInteger(args.n);
     } else {
         pop_n = 1;
     }
@@ -138,7 +139,7 @@ export async function popHandler(args, val) {
     const list = get( );
     STPALib.STAssert.isArray(
         list,
-        extTagger('The unnamed argument must be an array.'),
+        extTagger('The unnamed argument must be a list.'),
     );
 
     if (pop_n > 1) {
@@ -161,7 +162,7 @@ export async function popHandler(args, val) {
 
         return typeof popped === 'string'
             ? popped
-            : String(popped);
+            : JSON.stringify(popped);
     }
 }
 
@@ -267,20 +268,21 @@ export async function unshiftHandler(args, vals) {
  */
 export async function shiftHandler(args, val) {
 
-    STPALib.STAssert.isString(
-        val,
-        extTagger('The value can not be a closure.'),
-    );
-
     /** @type {number} */
     let shift_n;
+
+    STPALib.STAssert.isString(
+        val,
+        extTagger('The unnamed argument can not be a closure.'),
+    );
+
     if (typeof args.n !== 'undefined') {
         STPALib.STAssert.isString(
             args.n,
-            extTagger('The \'n\' argument can not be a closure.'),
+            extTagger('The "n" argument can not be a closure.'),
         );
 
-        shift_n = STParse.toNumber(args.n);
+        shift_n = STParse.toInteger(args.n);
     } else {
         shift_n = 1;
     }
@@ -290,7 +292,7 @@ export async function shiftHandler(args, val) {
     const list = get( );
     STPALib.STAssert.isArray(
         list,
-        extTagger('The unnamed argument must be an array.'),
+        extTagger('The unnamed argument must be a list.'),
     );
 
     if (shift_n > 1) {
@@ -313,7 +315,7 @@ export async function shiftHandler(args, val) {
 
         return typeof popped === 'string'
             ? popped
-            : String(popped);
+            : JSON.stringify(popped);
     }
 }
 
