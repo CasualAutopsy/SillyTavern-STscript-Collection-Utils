@@ -144,7 +144,9 @@ export async function popHandler(args, val) {
 
     if (pop_n > 1) {
         if (pop_n > list.length) {
-            pop_n = list.length;
+            set([ ]);
+
+            JSON.stringify(list);
         }
 
         const popped = [ ];
@@ -297,7 +299,9 @@ export async function shiftHandler(args, val) {
 
     if (shift_n > 1) {
         if (shift_n > list.length) {
-            shift_n = list.length;
+            set([ ]);
+
+            JSON.stringify(list);
         }
 
         const shifted = [ ];
