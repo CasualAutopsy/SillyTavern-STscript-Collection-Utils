@@ -7,6 +7,8 @@
 import { extTagger } from '../../../utils/logging.js';
 import { scopeBreaker, closureArgHandler } from '../../../utils/closures.js';
 
+const _ = SillyTavern.libs.lodash;
+
 const { STParse } = STPALib;
 
 /**
@@ -634,4 +636,223 @@ export async function concatHandler(args, val) {
     }
 
     return JSON.stringify(list.concat(...sources));
+}
+
+/**
+ *
+ * @param {NamedArguments} arg
+ * @param {UnnamedArguments} val
+ *
+ * @returns {Promise<string>}
+ */
+export async function chunkHandler(arg, val) {
+
+    STPALib.STAssert.isString(
+        val,
+        extTagger('The unnamed argument can not be a closure.'),
+    );
+    if (typeof arg.n !== 'undefined') {
+        STPALib.STAssert.isString(
+            arg.n,
+            extTagger('The "n" argument can not be a closure.'),
+        );
+    }
+
+    const list = STParse.varParse(val, arg._scope);
+    STPALib.STAssert.isArray(
+        list,
+        extTagger('The unnamed argument must be a list.'),
+    );
+
+    const size = typeof arg.n === 'undefined'
+        ? arg.n
+        : STParse.toInteger(arg.n);
+
+    return JSON.stringify(
+        _.chunk(list, size),
+    );
+}
+
+/**
+ *
+ * @param {NamedArguments} scope
+ * @param {UnnamedArguments} val
+ *
+ * @returns {Promise<string>}
+ */
+export async function compactHandler(scope, val) {
+
+    STPALib.STAssert.isString(
+        val,
+        extTagger('The unnamed argument can not be a closure.'),
+    );
+
+    const list = STParse.varParse(val, scope._scope);
+    STPALib.STAssert.isArray(
+        list,
+        extTagger('The unnamed arg must be a list.'),
+    );
+
+    return JSON.stringify(
+        _.compact(list),
+    );
+}
+
+
+/**
+ *
+ * @param {NamedArguments} arg
+ * @param {UnnamedArguments} val
+ *
+ * @returns {Promise<string>}
+ */
+export async function firstHandler(arg, val) {
+
+    /** @type {number} */
+    let first_n;
+
+    STPALib.STAssert.isString(
+        val,
+        extTagger('The unnamed argument can not be a closure.'),
+    );
+    if (typeof arg.n !== 'undefined') {
+        STPALib.STAssert.isString(
+            arg.n,
+            extTagger('The "n" argument can not be a closure.'),
+        );
+
+        first_n = STParse.toInteger(arg.n);
+    } else {
+        first_n = 1;
+    }
+
+    const list = STParse.varParse(val, arg._scope);
+    STPALib.STAssert.isArray(
+        list,
+        extTagger('The unnamed argument must be a list.'),
+    );
+
+    if (first_n > 1) {
+        if (first_n > list.length) {
+            return JSON.stringify(list);
+        }
+
+        const first_els = [ ];
+
+        for (let i = 0; i < first_n; i++) {
+            first_els.push(list.shift( ));
+        }
+
+        return JSON.stringify(first_els);
+    } else {
+        const first_el = _.first(list);
+
+        return typeof first_el === 'string'
+            ? first_el
+            : JSON.stringify(first_el);
+    }
+}
+
+/**
+ *
+ * @param {NamedArguments} arg
+ * @param {UnnamedArguments} val
+ *
+ * @returns {Promise<string>}
+ */
+export async function lastHandler(arg, val) {
+
+    /** @type {number} */
+    let last_n;
+
+    STPALib.STAssert.isString(
+        val,
+        extTagger('The unnamed argument can not be a closure'),
+    );
+    if (typeof arg.n !== 'undefined') {
+        STPALib.STAssert.isString(
+            arg.n,
+            extTagger('The "n" argument can not be a closure.'),
+        );
+
+        last_n = STParse.toInteger(arg.n);
+    } else {
+        last_n = 1;
+    }
+
+    const list = STParse.varParse(val, arg._scope);
+    STPALib.STAssert.isArray(
+        list,
+        extTagger('The unnamed argument must be a list.'),
+    );
+
+    if (last_n > 1) {
+        if (last_n > list.length) {
+            return JSON.stringify(list);
+        }
+
+        const last_els = [ ];
+
+        for (let i = 0; i < last_n; i++) {
+            last_els.unshift(list.pop( ));
+        }
+
+        return JSON.stringify(last_els);
+    } else {
+        const last_el = _.last(list);
+
+        return typeof last_el === 'string'
+            ? last_el
+            : JSON.stringify(last_el);
+    }
+}
+
+/**
+ *
+ * @param {NamedArguments} scope
+ * @param {UnnamedArguments} val
+ *
+ * @returns {Promise<string>}
+ */
+export async function initialHandler(scope, val) {
+
+    STPALib.STAssert.isString(
+        val,
+        extTagger('The unnamed argument can not be a closure.'),
+    );
+
+    const list = STParse.varParse(val, scope._scope);
+    STPALib.STAssert.isArray(
+        list,
+        extTagger('The unnamed argument must be a list.'),
+    );
+
+    return JSON.stringify(
+        _.initial(list),
+    );
+}
+
+/**
+ *
+ * @param {NamedArguments} scope
+ * @param {UnnamedArguments} val
+ *
+ * @returns {Promise<string>}
+ */
+export async function tailHandler(scope, val) {
+
+    STPALib.STAssert.isString(
+        val,
+        extTagger('The unnamed argument can not be a closure.'),
+    );
+
+    const list = STParse.varParse(val, scope._scope);
+    STPALib.STAssert.isArray(
+        list,
+        extTagger('The unnamed argument must be a list.'),
+    );
+
+    return JSON.stringify(
+        _.tail(list),
+    );
 }
