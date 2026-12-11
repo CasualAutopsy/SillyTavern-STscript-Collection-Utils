@@ -5,6 +5,10 @@
  */
 
 import {
+    complexHelp,
+} from '../../../utils/help-strings.js';
+
+import {
     pushHandler,
     popHandler,
     unshiftHandler,
@@ -104,7 +108,49 @@ export default async ( ) => {
                 isRequired: true,
             }),
         ],
-        helpString: '',
+        helpString: complexHelp(
+            [
+                'Mutably removes the last element(s) of a list and returns it/them',
+                [
+                    'Mutability is only available if you provide a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%).',
+                    'If an integer value greater than 1 is provided to the !%n/% argument, then the values are returned in a list.',
+                    '!%n/% values that are greater than the provided list return the list as is and mutates variables to an empty one.',
+                ],
+                'For the immutable version of this command, see !%/list-first/%.',
+            ],
+            [
+                [
+                    `
+/list-pop [1,2,3] |
+
+/echo {{pipe}} | // Output: 3 |
+                    `.trim( ),
+                    'Popped values are sent down the pipe.',
+                ],
+                [
+                    `
+/let x ["a","b","c"] |
+
+/list-pop @x |
+
+/echo {{pipe}} | // Output: "c" |
+/echo {{var::x}} | // Output: ["a","b"] |
+                    `.trim( ),
+                    'Using shorthand variables allows mutability.',
+                ],
+                [
+                    `
+/let x [1,2,3,4,5] |
+
+/list-pop n=3 @x |
+
+/echo {{pipe}} | // Output: [3,4,5] |
+/echo {{var::x}} | // Output: [1,2] |
+                    `.trim( ),
+                    'The !%n/% argument allows popping more than 1 value at once.',
+                ],
+            ],
+        ),
         returns: 'The popped value(s)',
     }));
 
@@ -180,7 +226,49 @@ export default async ( ) => {
                 isRequired: true,
             }),
         ],
-        helpString: '',
+        helpString: complexHelp(
+            [
+                'Mutably removes the first element(s) of a list and returns it/them',
+                [
+                    'Mutability is only available if you provide a variable shorthand (!%@scope_var/%, !%.local_var/%, !%$global_var/%).',
+                    'if an integer value greater than 1 is provided to the !%n/% argument, then the values are returned in a list.',
+                    '!%n/% values that are greater than the provided list return the list as is and mutates variables to an empty one.',
+                ],
+                'For the immutable version of this command, see !%list-last/%.',
+            ],
+            [
+                [
+                    `
+/list-shift [1,2,3] |
+
+/echo {{pipe}} | // Output: 1 |
+                    `.trim( ),
+                    'Shifted values are sent down the pipe.',
+                ],
+                [
+                    `
+/let x ["a","b","c"] |
+
+/list-shift @x |
+
+/echo {{pipe}} | // Output: "a" |
+/echo {{var::x}} | //Output: ["b","c"] |
+                    `.trim( ),
+                    'Using shorthand variables allows mutability.',
+                ],
+                [
+                    `
+/let x [1,2,3,4,5] |
+
+/list-shift n=3 @x |
+
+/echo {{pipe}} | // Output: [1,2,3] |
+/echo {{var::x}} | // Output: [4,5] |
+                    `.trim( ),
+                    'The !%n/% argument allows shifting more than 1 value at once.',
+                ],
+            ],
+        ),
         returns: 'The shifted value(s)',
     }));
 
