@@ -116,7 +116,7 @@ export default async ( ) => {
                     'If an integer value greater than 1 is provided to the !%n/% argument, then the values are returned in a list.',
                     '!%n/% values that are greater than the provided list return the list as is and mutates variables to an empty one.',
                 ],
-                'For the immutable version of this command, see !%/list-first/%.',
+                'For the immutable version of this command, see !%/list-last/%.',
             ],
             [
                 [
@@ -234,7 +234,7 @@ export default async ( ) => {
                     'if an integer value greater than 1 is provided to the !%n/% argument, then the values are returned in a list.',
                     '!%n/% values that are greater than the provided list return the list as is and mutates variables to an empty one.',
                 ],
-                'For the immutable version of this command, see !%list-last/%.',
+                'For the immutable version of this command, see !%list-first/%.',
             ],
             [
                 [
