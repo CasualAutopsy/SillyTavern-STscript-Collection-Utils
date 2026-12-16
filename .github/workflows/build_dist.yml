@@ -1,0 +1,36 @@
+name: Build and Push `dist/`
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - 'src/**'
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24.x
+
+      - run: npm ci
+
+      - name: Build `dist/`
+        run: npm run build
+
+      - name: Auto-Commit
+        uses: stefanzweifel/git-auto-commit-action@v7.3.1
+        with:
+          commit_message: 'Chore: Update `dist/`'
+          file_pattern: 'dist/**'
+
+        
